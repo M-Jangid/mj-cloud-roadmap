@@ -1,1 +1,89 @@
-<h1>Hello MJ, my first Docker site</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud & Linux Fresher Roadmap</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+<nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b px-4 py-3 flex justify-between items-center max-w-6xl mx-auto">
+  <span class="font-bold text-lg">🚀 Fresher<span class="text-indigo-600">Roadmap</span></span>
+  <div class="space-x-4 text-sm font-semibold">
+    <a href="#roadmap">Topics</a><a href="#qa" class="text-indigo-600">🎯 Interview Q&A</a>
+  </div>
+</nav>
+
+<header class="text-center py-10 px-4">
+  <h1 class="text-3xl font-extrabold mb-2">Cloud & Linux <span class="text-indigo-600">Fresher Guide</span></h1>
+  <p class="text-slate-600 text-sm max-w-xl mx-auto">Linux, AWS, Azure & GCP ke core topics aur interview questions ek hi jagah.</p>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 pb-16 space-y-12">
+  <section id="roadmap" class="space-y-8"></section>
+  <section id="qa" class="pt-8 border-t">
+    <h2 class="text-2xl font-bold text-center mb-6">🎯 Top Fresher Interview Q&A</h2>
+    <div id="qa-box" class="max-w-3xl mx-auto space-y-3"></div>
+  </section>
+</main>
+
+<div id="modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div id="m-box" class="bg-white rounded-xl max-w-lg w-full p-6 border-t-4 shadow-2xl relative">
+    <button onclick="document.getElementById('modal').classList.add('hidden')" class="absolute top-3 right-3 bg-slate-100 px-2.5 py-1 rounded-full text-sm font-bold">✕</button>
+    <h3 id="m-title" class="text-xl font-bold mb-2"></h3>
+    <div id="m-body" class="text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+  </div>
+</div>
+
+<script>
+const DB=[
+  {n:"🐧 Linux Administration",c:"#333333",t:[
+    ["File System & Links","<b>Hierarchy:</b> /etc (configs), /var/log (logs), /bin (commands).<br><b>Links:</b> Soft link (<code>ln -s</code>) shortcut hai (alag Inode); Hard link (<code>ln</code>) same Inode share karta hai, original delete hone par bhi data safe rehta hai."],
+    ["Permissions & Users","<b>chmod 754:</b> Owner=rwx(7), Group=rx(5), Others=r(4). Folder mein <code>cd</code> karne ke liye <code>x</code> zaroori hai.<br><b>Special:</b> SUID (4000), SGID (2000), Sticky Bit (1000 - /tmp)."],
+    ["Process & LVM","<b>Boot:</b> BIOS ➔ GRUB ➔ Kernel ➔ Systemd (PID 1).<br><b>Kill:</b> <code>kill -15</code> (graceful) vs <code>kill -9</code> (force). Zombie process ko parent kill karke hatate hain."],
+    ["Networking & Bash","<b>DNS Flow:</b> /etc/hosts ➔ /etc/resolv.conf.<br><b>Debug:</b> <code>ss -tulnp</code>, <code>df -h</code>, <code>du -sh</code>. Bash mein <code>$?</code> last command ka exit code (0=success) dikhata hai."]
+  ]},
+  {n:"☁️ Amazon Web Services (AWS)",c:"#FF9900",t:[
+    ["VPC & Networking","<b>Subnets:</b> Public subnet mein Internet Gateway (IGW) route hota hai; Private subnet ko internet dene ke liye Public subnet mein <b>NAT Gateway</b> lagate hain.<br><b>Firewall:</b> SG (Stateful, Instance-level) vs NACL (Stateless, Subnet-level)."],
+    ["EC2 Compute","<b>Lifecycle:</b> Stop/Start karne par Public IP badalta hai (Elastic IP na ho toh), Private IP same rehta hai.<br><b>Metadata:</b> <code>http://169.254.169.254/latest/meta-data/</code>."],
+    ["S3 & EBS Storage","<b>EBS:</b> Block storage (OS/DB ke liye), Incremental snapshots.<br><b>S3:</b> Object storage, Versioning, Lifecycle rules (Standard ➔ IA ➔ Glacier)."],
+    ["IAM & Auto Scaling","<b>IAM:</b> EC2 ko S3 access dene ke liye Access Keys ki jagah <b>IAM Role</b> use karein. Explicit Deny hamesha Allow ko override karta hai.<br><b>ELB:</b> ALB (Layer 7 HTTP) vs NLB (Layer 4 TCP)."]
+  ]},
+  {n:"🟦 Microsoft Azure",c:"#008AD7",t:[
+    ["Hierarchy & VMs","<b>4 Levels:</b> Management Group ➔ Subscription ➔ Resource Group ➔ Resource.<br><b>HA:</b> Availability Set (99.95%, Fault/Update domains) vs Availability Zone (99.99%, alag datacenters)."],
+    ["VNet & Security","<b>NSG:</b> Stateful firewall (Priority 100-4096).<br><b>Azure Bastion:</b> Bina Public IP ke browser se secure RDP/SSH. <b>ExpressRoute:</b> Private dedicated fiber connection."],
+    ["Storage & Entra ID","<b>Redundancy:</b> LRS (3 copies local), ZRS (3 zones), GRS (6 copies cross-region).<br><b>RBAC:</b> Reader (view), Contributor (create/delete, no access grant), Owner (full)."]
+  ]},
+  {n:"🌐 Google Cloud Platform (GCP)",c:"#4285F4",t:[
+    ["Global VPC & Compute","<b>Global VPC:</b> Ek hi VPC mein Mumbai aur US ke subnets private IP par baat kar sakte hain.<br><b>Live Migration:</b> Maintenance ke dauran VM bina reboot hue shift hota hai."],
+    ["GKE & BigQuery","<b>GKE:</b> Pod (smallest unit), Node (VM), Deployment (self-healing). Standard vs Autopilot mode.<br><b>BigQuery:</b> Serverless petabyte-scale SQL data warehouse."]
+  ]}
+];
+
+const QA=[
+  ["Linux: Soft vs Hard Link?","Soft link (ln -s) path ko point karta hai aur original delete hone par toot jata hai. Hard link same Inode share karta hai isliye data safe rehta hai."],
+  ["AWS: Public vs Private Subnet?","Public subnet ke Route Table mein Internet Gateway (0.0.0.0/0 -> IGW) hota hai. Private subnet mein nahi hota; use outbound internet ke liye NAT Gateway chahiye."],
+  ["AWS: Security Group vs NACL?","SG stateful hai aur EC2 par lagta hai (sirf Allow rules). NACL stateless hai aur Subnet par lagta hai (Allow aur Deny dono rules)."],
+  ["Azure: Contributor vs Owner?","Contributor resources bana aur delete kar sakta hai par kisi ko access nahi de sakta. Owner resources manage karne ke saath permissions bhi de sakta hai."],
+  ["GCP: Global VPC kya hai?","AWS/Azure mein VPC regional hota hai, par GCP mein VPC global hai—alag regions ke subnets bina VPN/Peering ke private IP par communicate karte hain."]
+];
+
+const rBox=document.getElementById('roadmap');
+DB.forEach(p=>{
+  let cards=p.t.map(x=>`<div onclick="openM('${x[0]}',\`${x[1]}\`,'${p.c}')" class="bg-white p-4 rounded-lg border shadow-sm hover:shadow-md cursor-pointer border-t-4" style="border-top-color:${p.c}"><h3 class="font-bold text-base mb-1">${x[0]}</h3><p class="text-xs text-slate-500">Click to read details →</p></div>`).join('');
+  rBox.innerHTML+=`<div><h2 class="text-xl font-bold mb-3" style="color:${p.c}">${p.n}</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div></div>`;
+});
+
+const qBox=document.getElementById('qa-box');
+QA.forEach(q=>{
+  qBox.innerHTML+=`<details class="bg-white p-4 rounded-lg border shadow-sm cursor-pointer"><summary class="font-bold text-sm md:text-base">${q[0]}</summary><p class="mt-2 pt-2 border-t text-sm text-slate-600">${q[1]}</p></details>`;
+});
+
+function openM(title,body,color){
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-body').innerHTML=body;
+  document.getElementById('m-box').style.borderTopColor=color;
+  document.getElementById('modal').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
