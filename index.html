@@ -1,89 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloud & Linux Fresher Roadmap</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Roadmap: AWS, Azure, GCP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0c0d10;--line:#22242a;--tx:#ececf0;--mu:#9a9eab;--a:#7cf0c8}
+body[data-c=aws]{--a:#ff9900}
+body[data-c=azure]{--a:#0078d4}
+body[data-c=gcp]{--a:#4285f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Sora,system-ui,sans-serif}
+body::before{content:"";display:block;height:6px;background:var(--a)}
+body[data-c=gcp]::before{background:linear-gradient(90deg,#4285f4 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75%)}
+body[data-c=aws]::before{background:linear-gradient(90deg,#ff9900 70%,#232f3e 70%)}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mu);max-width:56ch;margin:0 0 32px}
+nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:32px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:600 1rem Sora,sans-serif;padding:12px 18px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--a)}
+h2{font-size:1.5rem;margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 24px}
+.flow{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:14px 34px}
+.flow li{position:relative;border:2px solid var(--s,var(--a));border-radius:10px;background:var(--card)}
+.flow li a{display:block;padding:10px 16px;font-weight:600;text-decoration:none}
+.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:50%;transform:translateY(-52%);color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--s,var(--a));border-radius:8px;padding:18px 20px}
+.card:hover{background:#13151a}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--mu);font-size:.95rem}
+.back{display:inline-block;color:var(--mu);margin-bottom:20px}
+.hd{border-left:6px solid var(--s,var(--a));padding-left:16px;margin-bottom:28px}
+.hd h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0}
+.hd p{margin:4px 0 0;color:var(--mu)}
+.sec{max-width:760px;margin:0 0 28px}
+.sec h3{margin:0 0 8px;font-size:1.1rem;color:var(--s,var(--a))}
+.sec p{margin:0}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin-bottom:6px}
+code{display:block;font:400 .85rem/1.7 "JetBrains Mono",ui-monospace,monospace;background:#15171c;border-radius:6px;padding:12px 14px;white-space:pre-wrap;overflow-x:auto}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:40px}
+footer{margin-top:56px;color:var(--mu);font-size:.9rem}
+@media(max-width:560px){.flow{flex-direction:column}.flow li:not(:last-child)::after{content:"\2193";right:auto;left:20px;top:auto;bottom:-24px;transform:none}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
-<nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b px-4 py-3 flex justify-between items-center max-w-6xl mx-auto">
-  <span class="font-bold text-lg">🚀 Fresher<span class="text-indigo-600">Roadmap</span></span>
-  <div class="space-x-4 text-sm font-semibold">
-    <a href="#roadmap">Topics</a><a href="#qa" class="text-indigo-600">🎯 Interview Q&A</a>
-  </div>
-</nav>
-
-<header class="text-center py-10 px-4">
-  <h1 class="text-3xl font-extrabold mb-2">Cloud & Linux <span class="text-indigo-600">Fresher Guide</span></h1>
-  <p class="text-slate-600 text-sm max-w-xl mx-auto">Linux, AWS, Azure & GCP ke core topics aur interview questions ek hi jagah.</p>
-</header>
-
-<main class="max-w-6xl mx-auto px-4 pb-16 space-y-12">
-  <section id="roadmap" class="space-y-8"></section>
-  <section id="qa" class="pt-8 border-t">
-    <h2 class="text-2xl font-bold text-center mb-6">🎯 Top Fresher Interview Q&A</h2>
-    <div id="qa-box" class="max-w-3xl mx-auto space-y-3"></div>
-  </section>
+<body data-c="base">
+<main>
+<h1>Cloud Roadmap</h1>
+<p class="sub">Learn the foundations once, then pick a cloud. Click any step to open its own page. Notes by MJ.</p>
+<nav id="tabs"></nav>
+<section id="panel"></section>
+<footer>Built with HTML and served from an Nginx container.</footer>
 </main>
-
-<div id="modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
-  <div id="m-box" class="bg-white rounded-xl max-w-lg w-full p-6 border-t-4 shadow-2xl relative">
-    <button onclick="document.getElementById('modal').classList.add('hidden')" class="absolute top-3 right-3 bg-slate-100 px-2.5 py-1 rounded-full text-sm font-bold">✕</button>
-    <h3 id="m-title" class="text-xl font-bold mb-2"></h3>
-    <div id="m-body" class="text-sm text-slate-700 space-y-2 leading-relaxed"></div>
-  </div>
-</div>
-
 <script>
-const DB=[
-  {n:"🐧 Linux Administration",c:"#333333",t:[
-    ["File System & Links","<b>Hierarchy:</b> /etc (configs), /var/log (logs), /bin (commands).<br><b>Links:</b> Soft link (<code>ln -s</code>) shortcut hai (alag Inode); Hard link (<code>ln</code>) same Inode share karta hai, original delete hone par bhi data safe rehta hai."],
-    ["Permissions & Users","<b>chmod 754:</b> Owner=rwx(7), Group=rx(5), Others=r(4). Folder mein <code>cd</code> karne ke liye <code>x</code> zaroori hai.<br><b>Special:</b> SUID (4000), SGID (2000), Sticky Bit (1000 - /tmp)."],
-    ["Process & LVM","<b>Boot:</b> BIOS ➔ GRUB ➔ Kernel ➔ Systemd (PID 1).<br><b>Kill:</b> <code>kill -15</code> (graceful) vs <code>kill -9</code> (force). Zombie process ko parent kill karke hatate hain."],
-    ["Networking & Bash","<b>DNS Flow:</b> /etc/hosts ➔ /etc/resolv.conf.<br><b>Debug:</b> <code>ss -tulnp</code>, <code>df -h</code>, <code>du -sh</code>. Bash mein <code>$?</code> last command ka exit code (0=success) dikhata hai."]
-  ]},
-  {n:"☁️ Amazon Web Services (AWS)",c:"#FF9900",t:[
-    ["VPC & Networking","<b>Subnets:</b> Public subnet mein Internet Gateway (IGW) route hota hai; Private subnet ko internet dene ke liye Public subnet mein <b>NAT Gateway</b> lagate hain.<br><b>Firewall:</b> SG (Stateful, Instance-level) vs NACL (Stateless, Subnet-level)."],
-    ["EC2 Compute","<b>Lifecycle:</b> Stop/Start karne par Public IP badalta hai (Elastic IP na ho toh), Private IP same rehta hai.<br><b>Metadata:</b> <code>http://169.254.169.254/latest/meta-data/</code>."],
-    ["S3 & EBS Storage","<b>EBS:</b> Block storage (OS/DB ke liye), Incremental snapshots.<br><b>S3:</b> Object storage, Versioning, Lifecycle rules (Standard ➔ IA ➔ Glacier)."],
-    ["IAM & Auto Scaling","<b>IAM:</b> EC2 ko S3 access dene ke liye Access Keys ki jagah <b>IAM Role</b> use karein. Explicit Deny hamesha Allow ko override karta hai.<br><b>ELB:</b> ALB (Layer 7 HTTP) vs NLB (Layer 4 TCP)."]
-  ]},
-  {n:"🟦 Microsoft Azure",c:"#008AD7",t:[
-    ["Hierarchy & VMs","<b>4 Levels:</b> Management Group ➔ Subscription ➔ Resource Group ➔ Resource.<br><b>HA:</b> Availability Set (99.95%, Fault/Update domains) vs Availability Zone (99.99%, alag datacenters)."],
-    ["VNet & Security","<b>NSG:</b> Stateful firewall (Priority 100-4096).<br><b>Azure Bastion:</b> Bina Public IP ke browser se secure RDP/SSH. <b>ExpressRoute:</b> Private dedicated fiber connection."],
-    ["Storage & Entra ID","<b>Redundancy:</b> LRS (3 copies local), ZRS (3 zones), GRS (6 copies cross-region).<br><b>RBAC:</b> Reader (view), Contributor (create/delete, no access grant), Owner (full)."]
-  ]},
-  {n:"🌐 Google Cloud Platform (GCP)",c:"#4285F4",t:[
-    ["Global VPC & Compute","<b>Global VPC:</b> Ek hi VPC mein Mumbai aur US ke subnets private IP par baat kar sakte hain.<br><b>Live Migration:</b> Maintenance ke dauran VM bina reboot hue shift hota hai."],
-    ["GKE & BigQuery","<b>GKE:</b> Pod (smallest unit), Node (VM), Deployment (self-healing). Standard vs Autopilot mode.<br><b>BigQuery:</b> Serverless petabyte-scale SQL data warehouse."]
-  ]}
-];
-
-const QA=[
-  ["Linux: Soft vs Hard Link?","Soft link (ln -s) path ko point karta hai aur original delete hone par toot jata hai. Hard link same Inode share karta hai isliye data safe rehta hai."],
-  ["AWS: Public vs Private Subnet?","Public subnet ke Route Table mein Internet Gateway (0.0.0.0/0 -> IGW) hota hai. Private subnet mein nahi hota; use outbound internet ke liye NAT Gateway chahiye."],
-  ["AWS: Security Group vs NACL?","SG stateful hai aur EC2 par lagta hai (sirf Allow rules). NACL stateless hai aur Subnet par lagta hai (Allow aur Deny dono rules)."],
-  ["Azure: Contributor vs Owner?","Contributor resources bana aur delete kar sakta hai par kisi ko access nahi de sakta. Owner resources manage karne ke saath permissions bhi de sakta hai."],
-  ["GCP: Global VPC kya hai?","AWS/Azure mein VPC regional hota hai, par GCP mein VPC global hai—alag regions ke subnets bina VPN/Peering ke private IP par communicate karte hain."]
-];
-
-const rBox=document.getElementById('roadmap');
-DB.forEach(p=>{
-  let cards=p.t.map(x=>`<div onclick="openM('${x[0]}',\`${x[1]}\`,'${p.c}')" class="bg-white p-4 rounded-lg border shadow-sm hover:shadow-md cursor-pointer border-t-4" style="border-top-color:${p.c}"><h3 class="font-bold text-base mb-1">${x[0]}</h3><p class="text-xs text-slate-500">Click to read details →</p></div>`).join('');
-  rBox.innerHTML+=`<div><h2 class="text-xl font-bold mb-3" style="color:${p.c}">${p.n}</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div></div>`;
-});
-
-const qBox=document.getElementById('qa-box');
-QA.forEach(q=>{
-  qBox.innerHTML+=`<details class="bg-white p-4 rounded-lg border shadow-sm cursor-pointer"><summary class="font-bold text-sm md:text-base">${q[0]}</summary><p class="mt-2 pt-2 border-t text-sm text-slate-600">${q[1]}</p></details>`;
-});
-
-function openM(title,body,color){
-  document.getElementById('m-title').textContent=title;
-  document.getElementById('m-body').innerHTML=body;
-  document.getElementById('m-box').style.borderTopColor=color;
-  document.getElementById('modal').classList.remove('hidden');
+var GC=["#4285f4","#ea4335","#fbbc05","#34a853"];
+var D={
+base:{n:"Foundations",l:"Same for every cloud. Do these first.",s:[
+["Linux","The operating system that runs most servers. You control it by typing commands in a terminal.","Every time you work on a server, a container or a cloud VM.",["Terminal: the text window where you type commands","Root: the all-powerful admin user","Package: software installed with apt","Permission: who may read, write or run a file"],"ls -la\ncd /var/log\nmkdir demo\nsudo apt update\nchmod +x script.sh","Make a folder, create a file in it with echo, then read it with cat."],
+["Networking","How machines find and talk to each other, using IP addresses, ports, DNS and firewalls.","Whenever a site will not load or two services must connect.",["IP: the address of a machine","Port: a numbered door on a machine, like 80 for web","DNS: turns names into IP addresses","Firewall: rules for which traffic may pass"],"ping google.com\ncurl -I localhost:8080\nip a\nss -tulpn","Run curl -I against your Nginx container and read the status line."],
+["Git","Saves the history of your files so any change can be undone. GitHub hosts Git projects online.","On every project, from day one.",["Repository: a folder tracked by Git","Commit: a saved snapshot","Branch: a separate line of work","Remote: the copy on GitHub"],"git init\ngit add .\ngit commit -m 'message'\ngit branch -m main\ngit push -u origin main","Create a GitHub repository, add it as origin, and push your Docker site."],
+["Docker","Packs an app and everything it needs into a container that runs the same everywhere.","To run apps without installing them by hand, and to ship the same setup to any machine.",["Image: the template","Container: a running copy of an image","Volume: storage that survives the container","Compose: runs many containers from one file"],"docker run -d -p 8080:80 nginx\ndocker ps\ndocker logs myweb\ndocker compose up -d\ndocker compose down","Edit index.html and refresh localhost:8080 to see your volume at work."]]},
+aws:{n:"AWS",l:"The most widely used cloud. A good first choice.",s:[
+["Account and IAM","IAM decides which people and services may do what in your AWS account.","First thing you set up, and every time you give someone access.",["User: a person with a login","Role: permissions a service can borrow","Policy: a list of allowed actions","MFA: a second login step"],"aws configure\naws sts get-caller-identity\naws iam list-users","Create an admin user, turn on MFA and stop using the root login."],
+["EC2","Virtual servers you rent by the hour. You pick the size, the operating system and the network.","When you need a full server: web apps, build machines, anything custom.",["Instance: one running server","AMI: the template image for an instance","Instance type: CPU and memory size, like t3.micro","Key pair: the SSH key that lets you log in","Security group: the firewall around an instance"],"aws ec2 describe-instances\naws ec2 run-instances --image-id <ami> --instance-type t3.micro\nssh -i key.pem ec2-user@<ip>","Launch a free-tier t3.micro, log in with SSH, install Docker, then stop it so it stops costing money."],
+["S3","Object storage. You keep files in buckets and reach them over the web.","Backups, images, logs and static websites.",["Bucket: a top-level container with a unique name","Object: one file plus its details","Storage class: a price tier based on how often you read the file","Versioning: keeps older copies"],"aws s3 mb s3://my-unique-bucket\naws s3 cp index.html s3://my-unique-bucket/\naws s3 ls","Upload your index.html and turn on static website hosting."],
+["VPC","Your own private network inside AWS, split into subnets with rules for traffic.","Always. Every server sits in a VPC, and you design it once to keep things safe.",["Subnet: a slice of the network, public or private","Route table: tells traffic where to go next","Internet gateway: the door to the internet","NAT gateway: lets private servers reach out only"],"aws ec2 describe-vpcs\naws ec2 describe-subnets","Draw a VPC with one public and one private subnet before you create anything."],
+["RDS","Managed databases such as Postgres and MySQL. AWS handles backups and patching.","When your app needs a database and you do not want to run it yourself.",["Instance class: the size of the database server","Multi-AZ: a standby copy in another zone","Snapshot: a saved backup","Endpoint: the address your app connects to"],"aws rds describe-db-instances\naws rds create-db-snapshot --db-instance-identifier mydb --db-snapshot-identifier snap1","Create a small Postgres instance and connect with psql, as you did locally."],
+["Lambda","Runs a small piece of code only when something triggers it. No server to manage.","Short jobs such as image resizing, scheduled tasks and glue between services.",["Function: your code","Trigger: the event that starts it","Cold start: the delay on a first run","Timeout: the maximum run time"],"aws lambda list-functions\naws lambda invoke --function-name hello out.json","Write a hello function in the console and run a test event."],
+["CloudWatch","Collects logs and metrics and sends alerts when something looks wrong.","To see why an app failed, or to get warned before users notice.",["Metric: a number over time, like CPU","Log group: where logs are kept","Alarm: fires when a metric crosses a limit","Dashboard: a page of graphs"],"aws logs describe-log-groups\naws cloudwatch list-metrics","Set an alarm for EC2 CPU above 80 percent and send yourself an email."],
+["Terraform and CI/CD","Terraform describes infrastructure in code. CI/CD tests and deploys your code after every push.","As soon as you create the same thing twice.",["State: Terraform’s record of what exists","Plan: a preview of changes","Pipeline: automated steps from push to deploy","GitHub Actions: a popular CI/CD tool"],"terraform init\nterraform plan\nterraform apply\nterraform destroy","Write Terraform that creates one S3 bucket, apply it, then destroy it."]]},
+azure:{n:"Azure",l:"Strong in companies that already use Microsoft.",s:[
+["Account and Entra ID","Entra ID is Azure’s identity service. Subscriptions and resource groups organise what you create.","At the start, and whenever you give someone access.",["Tenant: your organisation’s identity space","Subscription: the billing container","Resource group: a folder for related resources","RBAC: roles that grant permissions"],"az login\naz account show\naz group create -n demo -l eastus","Create a resource group, then delete it and watch everything inside disappear."],
+["Virtual Machines","Servers you create, size and manage yourself.","Custom software, or moving an old app to the cloud unchanged.",["Size: CPU and memory, like B1s","Image: the operating system template","NSG: the firewall around a VM","Managed disk: storage for the VM"],"az vm create -g demo -n vm1 --image Ubuntu2204 --size Standard_B1s --generate-ssh-keys\naz vm list -o table\naz vm deallocate -g demo -n vm1","Create a small Ubuntu VM, SSH in, install Docker, then deallocate it."],
+["Blob Storage","Object storage for files, backups and static websites.","Backups, media files and logs.",["Storage account: the top-level container","Container: a folder of blobs","Blob: one file","Access tier: hot, cool or archive pricing"],"az storage account create -n mystore123 -g demo\naz storage container create -n web --account-name mystore123\naz storage blob upload -f index.html -c web -n index.html --account-name mystore123","Upload your index.html and turn on the static website feature."],
+["Virtual Network","Your private network in Azure, with subnets and firewall rules.","Any deployment that needs safe, private connections.",["VNet: the network itself","Subnet: a slice of the VNet","NSG: allow and deny rules","Peering: links two VNets together"],"az network vnet create -g demo -n vnet1 --address-prefix 10.0.0.0/16\naz network vnet list -o table","Create a VNet with two subnets and attach an NSG to one."],
+["Azure SQL and PostgreSQL","Managed databases that Azure patches and backs up for you.","Apps that need a reliable database without running one.",["Server: the host of your databases","Database: where tables live","Firewall rule: who may connect","Backup retention: how long backups are kept"],"az postgres flexible-server create -g demo -n mypg\naz postgres flexible-server list -o table","Create a small PostgreSQL server and connect with psql."],
+["Functions","Runs your code on demand without a server.","Small tasks, scheduled jobs and API endpoints.",["Trigger: what starts the function","Binding: a ready-made link to storage or queues","Function app: a group of functions","Consumption plan: pay only when it runs"],"az functionapp list -o table\nfunc init\nfunc start","Create an HTTP-triggered function and open its URL."],
+["Monitor","Collects logs and metrics and raises alerts across your resources.","To find the cause of a failure or to be warned early.",["Metrics: numbers over time","Log Analytics workspace: where logs are searched","Alert rule: fires on a condition","Application Insights: monitoring for apps"],"az monitor metrics list --resource <id>\naz monitor activity-log list","Add an alert on a VM’s CPU and send it to your email."],
+["Bicep, Terraform and Pipelines","Infrastructure as code, deployed automatically by Azure DevOps or GitHub Actions.","When the same setup must be repeated or reviewed before it changes.",["Bicep: Azure’s own infrastructure language","ARM template: the JSON that Bicep produces","Pipeline: automated build and deploy steps","Service connection: how a pipeline logs in to Azure"],"az deployment group create -g demo -f main.bicep\nterraform apply","Write a Bicep file for a storage account and deploy it."]]},
+gcp:{n:"GCP",l:"Known for data, Kubernetes and clean tooling.",s:[
+["Project and IAM","Everything lives inside a project. IAM gives people and services roles.","At the start, and whenever you give someone access.",["Project: the container for your resources","Role: a bundle of permissions","Service account: an identity for an app","Billing account: who pays"],"gcloud init\ngcloud projects list\ngcloud config set project <id>","Create a project, link billing and set a budget alert."],
+["Compute Engine","Virtual machines billed by the second.","Custom software, or when you need full control of a server.",["Instance: one running VM","Machine type: CPU and memory, like e2-micro","Image: the operating system template","Zone: the data centre area, like us-central1-a"],"gcloud compute instances create vm1 --machine-type=e2-micro --zone=us-central1-a\ngcloud compute instances list\ngcloud compute ssh vm1","Create an e2-micro, SSH in with gcloud, install Docker, then delete the VM."],
+["Cloud Storage","Object storage in buckets, for files, backups and static websites.","Backups, media files and data for analytics.",["Bucket: a top-level container","Object: one file","Storage class: a price tier","Signed URL: a temporary link to a private file"],"gcloud storage buckets create gs://my-unique-bucket\ngcloud storage cp index.html gs://my-unique-bucket/\ngcloud storage ls","Upload index.html and make the bucket serve a website."],
+["VPC","A global private network that spans all regions.","Always. Every VM is placed on a VPC network.",["Subnet: an IP range in one region","Firewall rule: allow or deny traffic","Route: where packets go next","Peering: connects two VPCs"],"gcloud compute networks list\ngcloud compute firewall-rules list","List your default network and read its firewall rules."],
+["Cloud SQL","Managed Postgres, MySQL and SQL Server.","When your app needs a database that Google looks after.",["Instance: the database server","Database flag: a server setting","Backup: a saved copy you can restore","Private IP: reachable only inside your VPC"],"gcloud sql instances create mypg --database-version=POSTGRES_16 --tier=db-f1-micro\ngcloud sql instances list","Create a small Postgres instance and connect with psql."],
+["Cloud Run and Functions","Run a container or a function on demand. It scales to zero when nobody uses it.","Web apps and APIs, especially anything you already packed in Docker.",["Service: your running app","Revision: one version of the service","Container image: what you built with Docker","Trigger: the event that starts a function"],"gcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello --region=us-central1\ngcloud run services list","Deploy the hello sample and open its URL."],
+["Cloud Monitoring","Logs, metrics and alerts for your projects.","To find the cause of a failure or to be warned early.",["Metric: a number over time","Log: a record of events","Alert policy: fires on a condition","Dashboard: a page of graphs"],"gcloud logging read 'severity>=ERROR' --limit=10\ngcloud monitoring dashboards list","Read the last ten error logs from a project."],
+["Terraform and Cloud Build","Terraform describes infrastructure in code. Cloud Build builds and deploys your code automatically.","When the same setup must be repeated, or deploys should happen on every push.",["Terraform state: its record of what exists","Build trigger: starts a build on a Git push","cloudbuild.yaml: the list of build steps","Artifact Registry: where images are stored"],"gcloud builds submit --tag gcr.io/<project>/app\nterraform apply","Write Terraform for one storage bucket, apply it, then destroy it."]]}
+};
+var EXTRA={
+base:[
+["Everything is a file or a process. The shell reads your command, finds the program, runs it and prints the result. Pipes like | feed one command’s output into the next.","A web server crashes at night. You log in, read the log with tail -f, find the error and restart the service.",["Running rm -rf with sudo without checking the path first","Using chmod 777 to silence a permission error instead of fixing it"]],
+["Your computer asks DNS for an IP, opens a connection to a port on that IP, and a firewall checks whether the traffic is allowed. Data travels in small packets.","Your site works on your laptop but not for friends. The port is closed in the firewall, or the app listens only on localhost.",["Opening every port to the whole internet","Forgetting that localhost means this machine only"]],
+["Each commit stores a snapshot and points to the one before it, forming a chain. Branches are labels on that chain, so they are cheap to create and merge.","You break the site while editing. git log finds the last good commit and git restore brings the file back.",["Committing passwords or keys, which stay in history even after you delete them","Writing messages like fix or update that explain nothing"]],
+["Docker builds an image in layers from a Dockerfile. Running it starts an isolated process with its own filesystem that shares the host’s kernel, so it starts in seconds.","A teammate needs your app. Instead of a long setup guide, you give them the image and one run command.",["Keeping important data inside a container without a volume","Using the latest tag in production, which can change under you"]]],
+aws:[
+["Every request is checked against policies. Access is denied unless a policy allows it, and an explicit deny always wins. Services get permissions through roles instead of stored keys.","An EC2 server must read one S3 bucket. You give it a role with read access to that bucket only.",["Using the root account, or giving AdministratorAccess to everyone","Pasting access keys into code or GitHub"]],
+["AWS starts a virtual machine from an AMI on a physical host. You pay while it runs. Its disk is an EBS volume that can outlive the instance if you keep it.","You run a small web app on a t3.micro behind a security group that allows only ports 80 and 443.",["Leaving instances running after practice and getting a bill","Opening SSH port 22 to the whole internet"]],
+["You send a file to a bucket under a key such as photos/me.jpg. S3 stores it across several data centres, so it is very durable. It stays private until you grant access.","A photo site keeps uploads in S3 and serves them through a CDN, while the database holds only the file names.",["Making a bucket public by accident and leaking data","Skipping lifecycle rules, so old files keep costing money"]],
+["A VPC has an IP range, such as 10.0.0.0/16, cut into subnets. A public subnet routes to an internet gateway. A private subnet does not, so servers there cannot be reached directly.","The web server sits in a public subnet while the database sits in a private one that only the web server can reach.",["Putting databases in a public subnet","Choosing overlapping IP ranges, which blocks connecting networks later"]],
+["AWS runs the database engine on a managed instance, takes automatic backups and applies patches. With Multi-AZ it keeps a standby and switches over if the main one fails.","A shop keeps its orders in RDS Postgres, with daily backups kept for seven days.",["Making the database publicly accessible","Skipping backups, or never testing a restore"]],
+["You upload code and set a trigger. When the event arrives, AWS starts a runtime, runs your function and bills for the milliseconds used. Many copies can run at once.","When a photo lands in S3, a Lambda function makes a thumbnail and saves it next to the original.",["Setting a short timeout for slow work","Giving the function a role with far more access than it needs"]],
+["Services send metrics and logs to CloudWatch automatically. You build alarms on metrics and can send an email or start an action when a limit is crossed.","An alarm tells you when error logs jump after a deploy, so you can roll back quickly.",["Never setting alarms, so you learn about outages from users","Keeping logs forever without a retention period"]],
+["Terraform compares your code with its state file, shows a plan, and calls the cloud APIs to make reality match. CI/CD runs tests and this deploy step on every push.","A pull request changes a server size. The pipeline shows the plan, a teammate approves, and apply updates it.",["Committing the state file or secrets to Git","Changing resources by hand in the console, so code and reality drift apart"]]],
+azure:[
+["You sign in to a tenant. Role assignments at the subscription, resource group or resource level decide what you can do, and lower levels inherit from higher ones.","A developer gets Contributor on one resource group only, so they cannot touch production.",["Giving Owner at subscription level to everyone","Mixing dev and production resources in one resource group"]],
+["Azure creates the VM on a host with a disk and a network card. You pay for compute while it runs. Deallocating stops compute charges, but disks still cost money.","A team hosts an older app on a VM in a private subnet behind a load balancer.",["Shutting down from inside the OS, which keeps billing, instead of deallocating","Leaving RDP or SSH open to all addresses"]],
+["Data goes into a container inside a storage account, and each blob has a URL. Access uses keys, SAS tokens or Entra roles. Tiers trade price against access speed.","A company archives yearly logs in the archive tier, which costs very little to keep.",["Sharing the account key instead of a limited SAS token","Leaving a container open to anonymous access"]],
+["A VNet has an address space split into subnets. NSGs filter traffic by port and address. Services reach each other inside the VNet without crossing the public internet.","The app subnet may talk to the database subnet on port 5432 and nothing else.",["Allowing any source in NSG rules","Choosing overlapping address ranges that block peering later"]],
+["Azure runs the engine, patches it and takes backups automatically, with point-in-time restore. You choose a size and storage and connect with a normal connection string.","A web app stores customers in Azure Database for PostgreSQL and restores to yesterday after a bad update.",["Allowing all IP addresses in the firewall","Keeping the admin password in code"]],
+["A trigger such as an HTTP request or a timer starts your function. On the Consumption plan Azure adds or removes instances for you and bills per execution.","A timer function runs every night to clean old files from a storage account.",["Long-running work that hits the timeout","Keeping state inside the function instead of in storage"]],
+["Resources send metrics and logs to Monitor. You query logs in a Log Analytics workspace using KQL, and action groups send emails or run automation when an alert fires.","An alert tells you when a VM’s CPU stays above 90 percent for ten minutes.",["Collecting every log at high volume, which gets expensive","Creating alerts with no action group, so nobody is told"]],
+["Bicep compiles to an ARM template. Azure reads it and creates or updates resources to match. A pipeline runs the deploy on each merge and records every change.","A pipeline deploys the same Bicep file to dev, then test, then production, with different parameters.",["Hard-coding secrets in templates","Editing resources manually after a deploy"]]],
+gcp:[
+["IAM binds a member to a role on a resource. Roles are inherited from organisation to folder to project. Apps use service accounts, not human logins.","A Cloud Run service uses its own service account that may read one bucket and nothing else.",["Using the Owner role for daily work","Downloading service account keys when an attached identity would do"]],
+["You pick a machine type, an image and a zone. The VM boots in seconds and is billed per second, with discounts for steady use. A persistent disk keeps data between restarts.","A game server runs on a VM in the evening and is stopped overnight to save money.",["Leaving VMs running after practice","Choosing the wrong zone and paying extra to move data later"]],
+["Objects live in a bucket with a globally unique name. Access uses IAM, and storage classes such as Standard, Nearline and Archive trade price against how often you read.","A data team keeps raw files in Cloud Storage and loads them into BigQuery for analysis.",["Granting allUsers access to a bucket by accident","Never setting lifecycle rules to move or delete old data"]],
+["A VPC network is global, and each subnet belongs to one region. Firewall rules apply to the whole network by tag or service account. Private Google Access lets private VMs reach Google services.","VMs in different regions share one VPC and talk privately without extra routing.",["Keeping the default network with its open rules in production","Allowing 0.0.0.0/0 on SSH"]],
+["Google runs the database VM, backups and patches. High availability adds a standby in another zone. Apps connect over a private IP or through the Cloud SQL Auth Proxy.","A Cloud Run app connects to Cloud SQL through the proxy, and the database is never exposed to the internet.",["Using a public IP without strict allowed networks","Choosing a tiny tier for production traffic"]],
+["You give Cloud Run a container image. It starts copies when requests arrive, scales up with load and scales to zero when idle, so you pay only while handling requests.","You push your Nginx Docker image and get a public HTTPS URL in about a minute.",["Saving files on the container disk, which is lost on restart","Forgetting to limit the maximum number of instances"]],
+["Google collects metrics and logs from its services automatically. You build dashboards and alert policies, and Logs Explorer lets you filter logs with simple queries.","An alert policy emails you when a Cloud Run service returns many 500 errors.",["Setting thresholds so low that alerts get ignored","Not exporting logs you must keep for audits"]],
+["A push to Git fires a build trigger. Cloud Build runs the steps in cloudbuild.yaml inside containers, pushes the image to Artifact Registry and can deploy it to Cloud Run.","Every merge to main builds the image, runs tests and deploys the new version automatically.",["Giving the build service account Owner rights","Not pinning the versions of tools used in build steps"]]]
+};
+var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function sc(k,i){return k==="gcp"?GC[i%4]:"var(--a)"}
+function sec(title,node){var s=el("div","sec");s.appendChild(el("h3","",title));s.appendChild(node);return s}
+function link(c,text,href){var a=el("a",c,text);a.href=href;return a}
+function overview(k){
+  var d=D[k];
+  panel.appendChild(el("h2","",d.n));panel.appendChild(el("p","lead",d.l));
+  var f=el("ol","flow"),g=el("div","grid");
+  d.s.forEach(function(s,i){
+    var li=el("li");li.style.setProperty("--s",sc(k,i));li.appendChild(link("",s[0],"#"+k+"-"+i));f.appendChild(li);
+    var c=link("card","","#"+k+"-"+i);c.style.setProperty("--s",sc(k,i));
+    c.appendChild(el("h3","",s[0]));c.appendChild(el("p","",s[1]));g.appendChild(c);
+  });
+  panel.appendChild(f);panel.appendChild(g);
 }
+function detail(k,i){
+  var d=D[k],s=d.s[i],x=(EXTRA[k]||[])[i]||null;
+  panel.style.setProperty("--s",sc(k,i));
+  panel.appendChild(link("back","Back to "+d.n+" roadmap","#"+k));
+  var h=el("div","hd");h.appendChild(el("h2","",s[0]));h.appendChild(el("p","",d.n+", step "+(i+1)+" of "+d.s.length));panel.appendChild(h);
+  panel.appendChild(sec("What it is",el("p","",s[1])));
+  if(x)panel.appendChild(sec("How it works",el("p","",x[0])));
+  panel.appendChild(sec("When to use it",el("p","",s[2])));
+  if(x)panel.appendChild(sec("Example",el("p","",x[1])));
+  var ul=el("ul");s[3].forEach(function(t){var li=el("li"),p=t.split(": "),b=el("strong","",p[0]);li.appendChild(b);li.appendChild(document.createTextNode(": "+p.slice(1).join(": ")));ul.appendChild(li)});
+  panel.appendChild(sec("Key terms",ul));
+  panel.appendChild(sec("Commands to know",el("code","",s[4])));
+  if(x){var mu=el("ul");x[2].forEach(function(t){mu.appendChild(el("li","",t))});panel.appendChild(sec("Mistakes to avoid",mu))}
+  panel.appendChild(sec("Try this first",el("p","",s[5])));
+  var pn=el("div","pn");
+  pn.appendChild(i>0?link("","Previous: "+d.s[i-1][0],"#"+k+"-"+(i-1)):el("span"));
+  if(i<d.s.length-1)pn.appendChild(link("","Next: "+d.s[i+1][0],"#"+k+"-"+(i+1)));
+  panel.appendChild(pn);
+}
+function route(){
+  var h=location.hash.slice(1).split("-"),k=D[h[0]]?h[0]:"base",i=h.length>1?+h[1]:-1;
+  document.body.dataset.c=k;panel.innerHTML="";panel.style.removeProperty("--s");
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.k===k)});
+  if(i>=0&&D[k].s[i])detail(k,i);else overview(k);
+  window.scrollTo(0,0);
+}
+Object.keys(D).forEach(function(k){
+  var b=el("button","",D[k].n);b.dataset.k=k;b.onclick=function(){location.hash=k};tabs.appendChild(b);
+});
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body>
 </html>
