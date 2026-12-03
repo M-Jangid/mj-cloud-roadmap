@@ -3,58 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud Roadmap: AWS, Azure, GCP</title>
+<title>Cloud & DevOps Roadmap: AWS, Azure, GCP</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#0c0d10;--line:#22242a;--tx:#ececf0;--mu:#9a9eab;--a:#7cf0c8}
+:root{color-scheme:dark;--bg:#000;--card:#0c0d10;--line:#22242a;--tx:#ececf0;--mu:#9a9eab;--a:#7cf0c8;--ok:#22c55e}
 body[data-c=aws]{--a:#ff9900}
 body[data-c=azure]{--a:#0078d4}
 body[data-c=gcp]{--a:#4285f4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Sora,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 Sora,system-ui,sans-serif}
 body::before{content:"";display:block;height:6px;background:var(--a)}
 body[data-c=gcp]::before{background:linear-gradient(90deg,#4285f4 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75%)}
 body[data-c=aws]::before{background:linear-gradient(90deg,#ff9900 70%,#232f3e 70%)}
 main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
 .sub{color:var(--mu);max-width:56ch;margin:0 0 32px}
-nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:32px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:600 1rem Sora,sans-serif;padding:12px 18px;cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px;position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:4px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:600 .95rem Sora,sans-serif;padding:12px 15px;cursor:pointer;transition:color .15s ease,border-color .15s ease}
+nav button:hover{color:var(--tx)}
 nav button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--a)}
 h2{font-size:1.5rem;margin:0 0 6px}
 .lead{color:var(--mu);margin:0 0 24px}
-.flow{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:14px 34px}
-.flow li{position:relative;border:2px solid var(--s,var(--a));border-radius:10px;background:var(--card)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 24px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.search-wrap{display:flex;flex:1 1 320px;gap:8px;align-items:center}
+.search-input{width:100%;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 .95rem Sora,sans-serif}
+.clear-btn{background:#15171c;color:var(--mu);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer}
+.clear-btn:hover{color:var(--tx);border-color:var(--a)}
+.progress-pill{font:600 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);padding:7px 12px;border-radius:999px}
+.global-hits{margin:0 0 24px;padding:14px 16px;background:#0d1017;border:1px solid var(--line);border-radius:12px}
+.global-hits h3{margin:0 0 10px;font-size:.95rem;color:var(--a)}
+.hit-list{display:flex;flex-wrap:wrap;gap:8px}
+.hit-chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#15171c;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.86rem}
+.hit-chip:hover{border-color:var(--a)}
+.hit-tag{font:600 .72rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);text-transform:uppercase}
+.flow{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:14px 34px}
+.flow li{position:relative;border:2px solid var(--s,var(--a));border-radius:10px;background:var(--card);transition:transform .2s ease}
+.flow li:hover{transform:translateY(-2px)}
 .flow li a{display:block;padding:10px 16px;font-weight:600;text-decoration:none}
 .flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:50%;transform:translateY(-52%);color:var(--mu)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--s,var(--a));border-radius:8px;padding:18px 20px}
-.card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--s,var(--a));border-radius:8px;padding:18px 20px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-4px);border-color:var(--s,var(--a));box-shadow:0 12px 30px -12px var(--s,var(--a))}
-.card h3{letter-spacing:-.01em}
-.hero{padding:8px 0 28px}
-.eyebrow{display:inline-block;font:600 .75rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid var(--a);border-radius:999px;padding:7px 12px;margin-bottom:18px}
-h1.grad{background:linear-gradient(120deg,#fff 30%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:4px}
-nav button{transition:color .15s ease,border-color .15s ease}
-nav button:hover{color:var(--tx)}
-.flow li{transition:transform .2s ease}
-.flow li:hover{transform:translateY(-2px)}
-.card h3{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:0;color:var(--mu);font-size:.95rem}
-.back{display:inline-block;color:var(--mu);margin-bottom:20px}
-.hd{border-left:6px solid var(--s,var(--a));padding-left:16px;margin-bottom:28px}
+.card.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 5%,var(--card))}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card h3{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mu);font-size:.94rem}
+.card-meta{margin-top:10px;font:600 .75rem "JetBrains Mono",ui-monospace,monospace;color:var(--s,var(--a))}
+.done-label{display:inline-flex;align-items:center;gap:6px;font:600 .78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);background:#15171c;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;flex-shrink:0;user-select:none}
+.done-label input{accent-color:var(--ok);cursor:pointer;margin:0}
+.done-label.checked{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.hero{position:relative;padding:44px 28px 36px;margin:0 0 28px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(900px 340px at 15% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),radial-gradient(700px 300px at 100% 120%,color-mix(in srgb,var(--a) 14%,transparent),transparent 70%),#06070a;box-shadow:0 30px 80px -40px color-mix(in srgb,var(--a) 55%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .sub{font-size:1.08rem;color:#b9bdc9;max-width:60ch}
+.hero h1{text-shadow:0 0 40px color-mix(in srgb,var(--a) 35%,transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .72rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:999px;padding:8px 14px;margin-bottom:20px;box-shadow:0 0 24px -6px var(--a)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+h1.grad{font-size:clamp(2.8rem,8vw,5.2rem);background:linear-gradient(100deg,#ffffff 10%,var(--a) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+h1.grad a{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sticker{position:absolute;z-index:2;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#fff;color:#111;box-shadow:0 12px 26px -10px rgba(0,0,0,.7);transform:rotate(-8deg);animation:bob 4s ease-in-out infinite}
+.sticker.s1{top:22px;right:28px}
+.sticker.s2{bottom:30px;right:120px;transform:rotate(10deg);background:var(--a);animation-delay:-1.5s}
+.sticker.s3{top:124px;right:52px;width:46px;height:46px;font-size:22px;transform:rotate(6deg);animation-delay:-2.5s}
+.sticker.s4{top:28px;right:150px;width:44px;height:44px;font-size:20px;background:#ffd23f;transform:rotate(-14deg);animation-delay:-.8s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.sticker{animation:none}}
+@media(max-width:560px){.sticker.s2,.sticker.s3,.sticker.s4{display:none}.sticker.s1{top:14px;right:14px;width:48px;height:48px;font-size:22px}}
+.quiz-btn{cursor:pointer}
+.info table{width:100%;border-collapse:collapse;margin:10px 0 4px}
+.info th,.info td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.92rem}
+.info th{background:#15171c;color:var(--tx)}
+.info td{color:var(--mu)}
+.info ul{margin:8px 0 0;padding-left:20px}
+.info li{margin-bottom:6px;color:var(--mu)}
+.back{display:inline-block;color:var(--mu);margin-bottom:16px}
+.hd{border-left:6px solid var(--s,var(--a));padding-left:16px;margin-bottom:22px}
 .hd h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0}
 .hd p{margin:4px 0 0;color:var(--mu)}
-.sec{max-width:760px;margin:0 0 28px}
+.detail-done{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;background:#15171c;border:1px solid var(--line);border-radius:8px;font:600 .9rem Sora,sans-serif;cursor:pointer}
+.detail-done input{accent-color:var(--ok);width:16px;height:16px;cursor:pointer;margin:0}
+.page-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 28px}
+.page-tab{text-align:left;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.page-tab span{display:block;font:600 .72rem "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;color:var(--s,var(--a));margin-bottom:3px}
+.page-tab.active{color:var(--tx);border-color:var(--s,var(--a));background:color-mix(in srgb,var(--s,var(--a)) 12%,var(--card))}
+.page-sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin-bottom:24px}
+.sec{max-width:780px;margin:0 0 26px}
+.sec:last-child{margin-bottom:0}
 .sec h3{margin:0 0 8px;font-size:1.1rem;color:var(--s,var(--a))}
-.sec p{margin:0}
-.sec ul{margin:0;padding-left:20px}
-.sec li{margin-bottom:6px}
-code{display:block;font:400 .85rem/1.7 "JetBrains Mono",ui-monospace,monospace;background:#15171c;border-radius:6px;padding:12px 14px;white-space:pre-wrap;overflow-x:auto}
-.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:40px}
+.sec p{margin:0 0 10px}
+.sec ul,.sec ol{margin:0;padding-left:20px}
+.sec li{margin-bottom:8px}
+code{display:block;font:400 .85rem/1.7 "JetBrains Mono",ui-monospace,monospace;background:#15171c;border:1px solid var(--line);border-radius:8px;padding:14px 16px;white-space:pre-wrap;overflow-x:auto}
+.page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.pbtn{background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font:600 .9rem Sora,sans-serif;cursor:pointer}
+.pbtn:hover:not(:disabled){border-color:var(--s,var(--a))}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.pbtn.primary{background:var(--s,var(--a));color:#000;border-color:var(--s,var(--a))}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
 footer{margin-top:56px;color:var(--mu);font-size:.9rem}
 @media(max-width:560px){.flow{flex-direction:column}.flow li:not(:last-child)::after{content:"\2193";right:auto;left:20px;top:auto;bottom:-24px;transform:none}}
 </style>
@@ -62,22 +109,47 @@ footer{margin-top:56px;color:var(--mu);font-size:.9rem}
 <body data-c="base">
 <main>
 <header class="hero">
-<span class="eyebrow">Learning path · AWS · Azure · GCP</span>
+<span class="sticker s1" aria-hidden="true">☁️</span>
+<span class="sticker s2" aria-hidden="true">🚀</span>
+<span class="sticker s3" aria-hidden="true">🐳</span>
+<span class="sticker s4" aria-hidden="true">🐧</span>
+<span class="eyebrow">4-Page Deep Guides · DevOps · AWS · Azure · GCP</span>
 <h1 class="grad"><a href="#base" style="color:inherit;text-decoration:none">Cloud Roadmap</a></h1>
-<p class="sub">Learn the foundations once, then pick a cloud. Click any step to open its own page with a clear explanation, an example and commands to try. Notes by MJ.</p>
+<p class="sub">Every topic includes a complete 4-page study guide—Overview, Architecture Deep Dive, Hands-On Lab, and Interview & Pitfalls—plus a global search bar, updated 2026 AZ-900 & AZ-104 paths, and local progress tracking. Notes by MJ.</p>
 </header>
 <nav id="tabs"></nav>
 <section id="panel"></section>
+<footer>Built and maintained by MJ · 4 pages per topic · Progress saved locally in your browser.</footer>
 </main>
 <script>
 var GC=["#4285f4","#ea4335","#fbbc05","#34a853"];
+var STORAGE_KEY="mj_roadmap_done_v1";
+var searchQuery="";
+
+function loadDone(){
+  try{var raw=localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw):{}}catch(e){return {}}
+}
+function saveDone(map){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(map))}catch(e){}
+}
+var DONE=loadDone();
+function moduleKey(k,i){return k+"-"+i}
+function isDone(k,i){return Boolean(DONE[moduleKey(k,i)])}
+function toggleDone(k,i,val){
+  var key=moduleKey(k,i);
+  if(val)DONE[key]=true;else delete DONE[key];
+  saveDone(DONE);
+}
+
 var D={
-base:{n:"Foundations",l:"Same for every cloud. Do these first.",s:[
-["Linux","The operating system that runs most servers. You control it by typing commands in a terminal.","Every time you work on a server, a container or a cloud VM.",["Terminal: the text window where you type commands","Root: the all-powerful admin user","Package: software installed with apt","Permission: who may read, write or run a file"],"ls -la\ncd /var/log\nmkdir demo\nsudo apt update\nchmod +x script.sh","Make a folder, create a file in it with echo, then read it with cat."],
+base:{n:"Foundations",l:"Core DevOps skills used across every cloud platform. Master these first.",s:[
+["Linux","The operating system that runs most servers. You control it by typing commands in a terminal.","Every time you work on a server, a container or a cloud VM.",["Terminal: the text window where you type commands","Root: the all-powerful admin user","Package: software installed with apt or dnf","Permission: who may read, write or run a file"],"ls -la\ncd /var/log\nmkdir demo\nsudo apt update\nchmod +x script.sh","Make a folder, create a file in it with echo, then read it with cat."],
 ["Networking","How machines find and talk to each other, using IP addresses, ports, DNS and firewalls.","Whenever a site will not load or two services must connect.",["IP: the address of a machine","Port: a numbered door on a machine, like 80 for web","DNS: turns names into IP addresses","Firewall: rules for which traffic may pass"],"ping google.com\ncurl -I localhost:8080\nip a\nss -tulpn","Run curl -I against your Nginx container and read the status line."],
-["Git","Saves the history of your files so any change can be undone. GitHub hosts Git projects online.","On every project, from day one.",["Repository: a folder tracked by Git","Commit: a saved snapshot","Branch: a separate line of work","Remote: the copy on GitHub"],"git init\ngit add .\ngit commit -m 'message'\ngit branch -m main\ngit push -u origin main","Create a GitHub repository, add it as origin, and push your Docker site."],
-["Docker","Packs an app and everything it needs into a container that runs the same everywhere.","To run apps without installing them by hand, and to ship the same setup to any machine.",["Image: the template","Container: a running copy of an image","Volume: storage that survives the container","Compose: runs many containers from one file"],"docker run -d -p 8080:80 nginx\ndocker ps\ndocker logs myweb\ndocker compose up -d\ndocker compose down","Edit index.html and refresh localhost:8080 to see your volume at work."]]},
-aws:{n:"AWS",l:"The most widely used cloud. A good first choice.",s:[
+["Git & GitHub","Saves the history of your files so any change can be undone. GitHub hosts Git projects online.","On every project, from day one.",["Repository: a folder tracked by Git","Commit: a saved snapshot","Branch: a separate line of work","Remote: the copy on GitHub"],"git init\ngit add .\ngit commit -m 'message'\ngit branch -m main\ngit push -u origin main","Create a GitHub repository, add it as origin, and push your Docker site."],
+["Docker & Compose","Packs an app and everything it needs into a container that runs the same everywhere.","To run apps without installing them by hand, and to ship the same setup to any machine.",["Image: the template","Container: a running copy of an image","Volume: storage that survives the container","Compose: runs many containers from one file"],"docker run -d -p 8080:80 nginx\ndocker ps\ndocker logs myweb\ndocker compose up -d\ndocker compose down","Edit index.html and refresh localhost:8080 to see your volume at work."],
+["Terraform (IaC)","Describes servers, networks, and cloud resources in declarative HCL code instead of clicking in consoles.","Whenever you want repeatable, version-controlled cloud infrastructure.",["Provider: plugin that talks to AWS, Azure, or GCP","State: file tracking what Terraform created","Plan: preview of changes before applying","Module: reusable folder of Terraform code"],"terraform init\nterraform fmt\nterraform plan\nterraform apply\nterraform destroy","Write a small main.tf for a single storage bucket, preview it with plan, then destroy it."],
+["Kubernetes & CI/CD","Kubernetes orchestrates containers across clusters; CI/CD pipelines automate testing and deployment on every Git push.","When scaling multi-container apps in production and automating releases.",["Pod: smallest deployable unit holding one or more containers","Deployment: manages replica pods and rolling updates","Service: stable network endpoint for pods","CI/CD Pipeline: automated build, test, and deploy workflow"],"kubectl get pods\nkubectl get svc\nkubectl apply -f deployment.yaml\ngit push origin main","Inspect a basic Deployment YAML and trace how a Git push triggers a container build."]]},
+aws:{n:"AWS",l:"The most widely used cloud. A strong first cloud platform.",s:[
 ["Account and IAM","IAM decides which people and services may do what in your AWS account.","First thing you set up, and every time you give someone access.",["User: a person with a login","Role: permissions a service can borrow","Policy: a list of allowed actions","MFA: a second login step"],"aws configure\naws sts get-caller-identity\naws iam list-users","Create an admin user, turn on MFA and stop using the root login."],
 ["EC2","Virtual servers you rent by the hour. You pick the size, the operating system and the network.","When you need a full server: web apps, build machines, anything custom.",["Instance: one running server","AMI: the template image for an instance","Instance type: CPU and memory size, like t3.micro","Key pair: the SSH key that lets you log in","Security group: the firewall around an instance"],"aws ec2 describe-instances\naws ec2 run-instances --image-id <ami> --instance-type t3.micro\nssh -i key.pem ec2-user@<ip>","Launch a free-tier t3.micro, log in with SSH, install Docker, then stop it so it stops costing money."],
 ["S3","Object storage. You keep files in buckets and reach them over the web.","Backups, images, logs and static websites.",["Bucket: a top-level container with a unique name","Object: one file plus its details","Storage class: a price tier based on how often you read the file","Versioning: keeps older copies"],"aws s3 mb s3://my-unique-bucket\naws s3 cp index.html s3://my-unique-bucket/\naws s3 ls","Upload your index.html and turn on static website hosting."],
@@ -85,17 +157,17 @@ aws:{n:"AWS",l:"The most widely used cloud. A good first choice.",s:[
 ["RDS","Managed databases such as Postgres and MySQL. AWS handles backups and patching.","When your app needs a database and you do not want to run it yourself.",["Instance class: the size of the database server","Multi-AZ: a standby copy in another zone","Snapshot: a saved backup","Endpoint: the address your app connects to"],"aws rds describe-db-instances\naws rds create-db-snapshot --db-instance-identifier mydb --db-snapshot-identifier snap1","Create a small Postgres instance and connect with psql, as you did locally."],
 ["Lambda","Runs a small piece of code only when something triggers it. No server to manage.","Short jobs such as image resizing, scheduled tasks and glue between services.",["Function: your code","Trigger: the event that starts it","Cold start: the delay on a first run","Timeout: the maximum run time"],"aws lambda list-functions\naws lambda invoke --function-name hello out.json","Write a hello function in the console and run a test event."],
 ["CloudWatch","Collects logs and metrics and sends alerts when something looks wrong.","To see why an app failed, or to get warned before users notice.",["Metric: a number over time, like CPU","Log group: where logs are kept","Alarm: fires when a metric crosses a limit","Dashboard: a page of graphs"],"aws logs describe-log-groups\naws cloudwatch list-metrics","Set an alarm for EC2 CPU above 80 percent and send yourself an email."],
-["Terraform and CI/CD","Terraform describes infrastructure in code. CI/CD tests and deploys your code after every push.","As soon as you create the same thing twice.",["State: Terraform’s record of what exists","Plan: a preview of changes","Pipeline: automated steps from push to deploy","GitHub Actions: a popular CI/CD tool"],"terraform init\nterraform plan\nterraform apply\nterraform destroy","Write Terraform that creates one S3 bucket, apply it, then destroy it."]]},
-azure:{n:"Azure",l:"Strong in companies that already use Microsoft.",s:[
-["Account and Entra ID","Entra ID is Azure’s identity service. Subscriptions and resource groups organise what you create.","At the start, and whenever you give someone access.",["Tenant: your organisation’s identity space","Subscription: the billing container","Resource group: a folder for related resources","RBAC: roles that grant permissions"],"az login\naz account show\naz group create -n demo -l eastus","Create a resource group, then delete it and watch everything inside disappear."],
+["Terraform and CI/CD","Terraform describes infrastructure in code. CI/CD tests and deploys your code after every push.","As soon as you create the same thing twice.",["State: Terraform's record of what exists","Plan: a preview of changes","Pipeline: automated steps from push to deploy","GitHub Actions: a popular CI/CD tool"],"terraform init\nterraform plan\nterraform apply\nterraform destroy","Write Terraform that creates one S3 bucket, apply it, then destroy it."]]},
+azure:{n:"Azure",l:"Strong in enterprises that rely on Microsoft infrastructure and hybrid cloud.",s:[
+["Account and Entra ID","Entra ID is Azure's identity service. Subscriptions and resource groups organise what you create.","At the start, and whenever you give someone access.",["Tenant: your organisation's identity space","Subscription: the billing container","Resource group: a folder for related resources","RBAC: roles that grant permissions"],"az login\naz account show\naz group create -n demo -l eastus","Create a resource group, then delete it and watch everything inside disappear."],
 ["Virtual Machines","Servers you create, size and manage yourself.","Custom software, or moving an old app to the cloud unchanged.",["Size: CPU and memory, like B1s","Image: the operating system template","NSG: the firewall around a VM","Managed disk: storage for the VM"],"az vm create -g demo -n vm1 --image Ubuntu2204 --size Standard_B1s --generate-ssh-keys\naz vm list -o table\naz vm deallocate -g demo -n vm1","Create a small Ubuntu VM, SSH in, install Docker, then deallocate it."],
 ["Blob Storage","Object storage for files, backups and static websites.","Backups, media files and logs.",["Storage account: the top-level container","Container: a folder of blobs","Blob: one file","Access tier: hot, cool or archive pricing"],"az storage account create -n mystore123 -g demo\naz storage container create -n web --account-name mystore123\naz storage blob upload -f index.html -c web -n index.html --account-name mystore123","Upload your index.html and turn on the static website feature."],
 ["Virtual Network","Your private network in Azure, with subnets and firewall rules.","Any deployment that needs safe, private connections.",["VNet: the network itself","Subnet: a slice of the VNet","NSG: allow and deny rules","Peering: links two VNets together"],"az network vnet create -g demo -n vnet1 --address-prefix 10.0.0.0/16\naz network vnet list -o table","Create a VNet with two subnets and attach an NSG to one."],
 ["Azure SQL and PostgreSQL","Managed databases that Azure patches and backs up for you.","Apps that need a reliable database without running one.",["Server: the host of your databases","Database: where tables live","Firewall rule: who may connect","Backup retention: how long backups are kept"],"az postgres flexible-server create -g demo -n mypg\naz postgres flexible-server list -o table","Create a small PostgreSQL server and connect with psql."],
 ["Functions","Runs your code on demand without a server.","Small tasks, scheduled jobs and API endpoints.",["Trigger: what starts the function","Binding: a ready-made link to storage or queues","Function app: a group of functions","Consumption plan: pay only when it runs"],"az functionapp list -o table\nfunc init\nfunc start","Create an HTTP-triggered function and open its URL."],
-["Monitor","Collects logs and metrics and raises alerts across your resources.","To find the cause of a failure or to be warned early.",["Metrics: numbers over time","Log Analytics workspace: where logs are searched","Alert rule: fires on a condition","Application Insights: monitoring for apps"],"az monitor metrics list --resource <id>\naz monitor activity-log list","Add an alert on a VM’s CPU and send it to your email."],
-["Bicep, Terraform and Pipelines","Infrastructure as code, deployed automatically by Azure DevOps or GitHub Actions.","When the same setup must be repeated or reviewed before it changes.",["Bicep: Azure’s own infrastructure language","ARM template: the JSON that Bicep produces","Pipeline: automated build and deploy steps","Service connection: how a pipeline logs in to Azure"],"az deployment group create -g demo -f main.bicep\nterraform apply","Write a Bicep file for a storage account and deploy it."]]},
-gcp:{n:"GCP",l:"Known for data, Kubernetes and clean tooling.",s:[
+["Monitor","Collects logs and metrics and raises alerts across your resources.","To find the cause of a failure or to be warned early.",["Metrics: numbers over time","Log Analytics workspace: where logs are searched","Alert rule: fires on a condition","Application Insights: monitoring for apps"],"az monitor metrics list --resource <id>\naz monitor activity-log list","Add an alert on a VM's CPU and send it to your email."],
+["Bicep, Terraform and Pipelines","Infrastructure as code, deployed automatically by Azure DevOps or GitHub Actions.","When the same setup must be repeated or reviewed before it changes.",["Bicep: Azure's own infrastructure language","ARM template: the JSON that Bicep produces","Pipeline: automated build and deploy steps","Service connection: how a pipeline logs in to Azure"],"az deployment group create -g demo -f main.bicep\nterraform apply","Write a Bicep file for a storage account and deploy it."]]},
+gcp:{n:"GCP",l:"Known for data analytics, Kubernetes, and clean developer tooling.",s:[
 ["Project and IAM","Everything lives inside a project. IAM gives people and services roles.","At the start, and whenever you give someone access.",["Project: the container for your resources","Role: a bundle of permissions","Service account: an identity for an app","Billing account: who pays"],"gcloud init\ngcloud projects list\ngcloud config set project <id>","Create a project, link billing and set a budget alert."],
 ["Compute Engine","Virtual machines billed by the second.","Custom software, or when you need full control of a server.",["Instance: one running VM","Machine type: CPU and memory, like e2-micro","Image: the operating system template","Zone: the data centre area, like us-central1-a"],"gcloud compute instances create vm1 --machine-type=e2-micro --zone=us-central1-a\ngcloud compute instances list\ngcloud compute ssh vm1","Create an e2-micro, SSH in with gcloud, install Docker, then delete the VM."],
 ["Cloud Storage","Object storage in buckets, for files, backups and static websites.","Backups, media files and data for analytics.",["Bucket: a top-level container","Object: one file","Storage class: a price tier","Signed URL: a temporary link to a private file"],"gcloud storage buckets create gs://my-unique-bucket\ngcloud storage cp index.html gs://my-unique-bucket/\ngcloud storage ls","Upload index.html and make the bucket serve a website."],
@@ -103,48 +175,27 @@ gcp:{n:"GCP",l:"Known for data, Kubernetes and clean tooling.",s:[
 ["Cloud SQL","Managed Postgres, MySQL and SQL Server.","When your app needs a database that Google looks after.",["Instance: the database server","Database flag: a server setting","Backup: a saved copy you can restore","Private IP: reachable only inside your VPC"],"gcloud sql instances create mypg --database-version=POSTGRES_16 --tier=db-f1-micro\ngcloud sql instances list","Create a small Postgres instance and connect with psql."],
 ["Cloud Run and Functions","Run a container or a function on demand. It scales to zero when nobody uses it.","Web apps and APIs, especially anything you already packed in Docker.",["Service: your running app","Revision: one version of the service","Container image: what you built with Docker","Trigger: the event that starts a function"],"gcloud run deploy hello --image=us-docker.pkg.dev/cloudrun/container/hello --region=us-central1\ngcloud run services list","Deploy the hello sample and open its URL."],
 ["Cloud Monitoring","Logs, metrics and alerts for your projects.","To find the cause of a failure or to be warned early.",["Metric: a number over time","Log: a record of events","Alert policy: fires on a condition","Dashboard: a page of graphs"],"gcloud logging read 'severity>=ERROR' --limit=10\ngcloud monitoring dashboards list","Read the last ten error logs from a project."],
-["Terraform and Cloud Build","Terraform describes infrastructure in code. Cloud Build builds and deploys your code automatically.","When the same setup must be repeated, or deploys should happen on every push.",["Terraform state: its record of what exists","Build trigger: starts a build on a Git push","cloudbuild.yaml: the list of build steps","Artifact Registry: where images are stored"],"gcloud builds submit --tag gcr.io/<project>/app\nterraform apply","Write Terraform for one storage bucket, apply it, then destroy it."]]}
+["Terraform and Cloud Build","Terraform describes infrastructure in code. Cloud Build builds and deploys your code automatically.","When the same setup must be repeated, or deploys should happen on every push.",["Terraform state: its record of what exists","Build trigger: starts a build on a Git push","cloudbuild.yaml: the list of build steps","Artifact Registry: where images are stored"],"gcloud builds submit --tag gcr.io/<project>/app\nterraform apply","Write Terraform for one storage bucket, apply it, then destroy it."]]},
+cert:{n:"Certifications",l:"Updated 2026 roadmap for AZ-900 (July 2026 outline) and AZ-104 (April 2026 outline), including Azure Container Registry (ACR), ACI, and Container Apps.",s:[
+["AZ-900: Cloud Concepts (25-30%)","Master Shared Responsibility across IaaS/PaaS/SaaS, Public/Private/Hybrid cloud models, CapEx vs. OpEx, and consumption-based pricing.","Stage 1 (Days 1-3). AZ-900 tests these foundational cloud principles before Azure-specific products.",["Shared Responsibility: what Microsoft secures vs. what stays your job","IaaS, PaaS, SaaS: control vs. management trade-offs","CapEx vs. OpEx: upfront hardware spend vs. pay-as-you-go operational spend","High Availability & Elasticity: staying online and scaling automatically"],"az account list-locations -o table","Draw the Shared Responsibility matrix for IaaS, PaaS, and SaaS from memory."],
+["AZ-900: Architecture & Governance (65-75%)","Cover Azure Regions, Availability Zones, Region Pairs, Entra ID, Storage tiers/redundancy, RBAC vs. Azure Policy vs. Resource Locks, and Cost Management.","Stage 1 (Days 4-14). Combine Architecture & Services (35-40%) with Management & Governance (30-35%) to pass AZ-900.",["Availability Zone vs. Region Pair: datacenter failure vs. regional disaster protection","RBAC vs. Azure Policy vs. Locks: who can act vs. what is allowed vs. preventing deletion","Pricing Calculator vs. TCO Calculator: estimating new cloud builds vs. on-prem migration savings","Microsoft Entra ID: cloud identity, SSO, MFA, and Conditional Access"],"az provider list --query \"[?registrationState=='Registered'].namespace\" -o table","Take the AZ-900 practice exam in this site and review every missed governance or redundancy question."],
+["AZ-104 W1-2: Entra ID & Governance (20-25%)","Manage Entra ID users, groups, licenses, SSPR, built-in and custom RBAC roles at different scopes, Management Groups, Azure Policy, Resource Locks, and Cost Alerts.","Stage 2 (Weeks 1-2). AZ-104 starts with identity and governance guardrails across subscriptions and resource groups.",["Scope Inheritance: Management Group -> Subscription -> Resource Group -> Resource","Custom RBAC Role: JSON definition with Actions, NotActions, and AssignableScopes","Azure Policy Effects: Deny, Audit, Append, Modify, and DeployIfNotExists","CanNotDelete vs. ReadOnly Lock: blocks deletion vs. blocks any modification"],"az group create -n az104-gov -l eastus\naz role assignment list --all -o table\naz policy definition list --query \"[0:3]\" -o table\naz lock create -n keep-rg -g az104-gov --lock-type CanNotDelete","Create a custom group, assign Reader at resource group scope, apply a CanNotDelete lock, and test deleting the group."],
+["AZ-104 W3: Storage Accounts & Files (15-20%)","Configure Storage Accounts, LRS/ZRS/GRS redundancy, Blob access tiers and lifecycle rules, time-bound SAS tokens, Stored Access Policies, Azure Files, and AzCopy.","Stage 2 (Week 3). Storage security, replication, and hybrid file shares are heavily tested in AZ-104 scenarios.",["Redundancy Options: LRS (single DC), ZRS (3 zones), GRS/GZRS (secondary region)","SAS Token vs. Stored Access Policy: signed URL permissions vs. revocable server-side policy","Blob Lifecycle Management: automated rules moving data Hot -> Cool -> Cold -> Archive","Azure Files & AzCopy: SMB/NFS cloud file shares and high-speed CLI data transfer"],"az storage account create -n az104store$RANDOM -g az104-gov --sku Standard_ZRS\naz storage container create -n appdata --account-name <name>\naz storage share create -n teamfiles --account-name <name>","Create a ZRS storage account, upload a file, generate a 1-hour SAS token, and configure a 30-day lifecycle rule."],
+["AZ-104 W4: Compute VMs & Bicep (20-25%)","Deploy Linux and Windows VMs across Availability Zones, resize VMs, manage OS/data disks, configure Virtual Machine Scale Sets (VMSS), and deploy ARM/Bicep templates.","Stage 2 (Week 4). Core compute administration including availability sets/zones, autoscale rules, and IaC deployments.",["Availability Zone vs. Set: cross-datacenter SLA (99.99%) vs. fault/update domains (99.95%)","VMSS Autoscale: scale out/in based on CPU percentage, memory, or custom schedule","Stop vs. Deallocate: OS shutdown keeps billing; deallocate releases compute hardware","Bicep & ARM Templates: declarative Azure IaC with what-if deployment previews"],"az vm create -g az104-gov -n vm-az1 --image Ubuntu2204 --size Standard_B2s --zone 1 --generate-ssh-keys\naz vm deallocate -g az104-gov -n vm-az1\naz deployment group what-if -g az104-gov -f main.bicep","Deploy a Linux VM into Zone 1, attach a managed data disk, deallocate it, and preview a Bicep deployment."],
+["AZ-104 W5: Containers (ACR, ACI & Container Apps)","Build and store images in Azure Container Registry (ACR), run single containers on Azure Container Instances (ACI), and scale microservices with Azure Container Apps plus App Service.","Stage 2 (Week 5). Updated April 2026 AZ-104 compute objective bridging your Docker skills to managed Azure containers.",["Azure Container Registry (ACR): private Docker registry with ACR Tasks image builds","Azure Container Instances (ACI): fast serverless single-container execution without VMs","Azure Container Apps: managed serverless container platform with HTTP/event autoscaling & revisions","App Service Plan: managed PaaS web hosting with deployment slots and custom TLS"],"az acr create -g az104-gov -n mjroadmapacr$RANDOM --sku Basic\naz acr build --registry <acr-name> --image mj-site:v1 .\naz container create -g az104-gov -n aci-web --image mcr.microsoft.com/azuredocs/aci-helloworld --ports 80 --dns-name-label mj-aci-$RANDOM\naz containerapp up -n ca-roadmap -g az104-gov --image mcr.microsoft.com/k8se/quickstart:latest --target-port 80 --ingress external","Build your ~/site Docker image directly in ACR using az acr build, then run it on ACI or Azure Container Apps."],
+["AZ-104 W6: Virtual Networking & Bastion (15-20%)","Design VNets and subnets, configure global/regional VNet Peering, User-Defined Routes (UDRs), NSGs and ASGs, Azure Bastion, and Private Endpoints vs. Service Endpoints.","Stage 2 (Week 6). Networking troubleshooting is one of the highest-impact areas on the AZ-104 exam.",["VNet Peering: low-latency private traffic between VNets (non-transitive by default)","NSG & ASG: stateful port/IP firewall rules grouped by application role","Azure Bastion: browser-based SSH/RDP over TLS without exposing public IPs on VMs","Private Endpoint vs. Service Endpoint: private VNet IP for PaaS vs. optimized public route"],"az network vnet create -g az104-gov -n vnet-hub --address-prefix 10.10.0.0/16 --subnet-name web --subnet-prefix 10.10.1.0/24\naz network nsg create -g az104-gov -n nsg-web\naz network nsg rule create -g az104-gov --nsg-name nsg-web -n Allow-HTTPS --priority 100 --destination-port-ranges 443 --access Allow --protocol Tcp","Create two VNets with non-overlapping CIDRs, peer them, and verify effective NSG security rules."],
+["AZ-104 W7: DNS, Load Balancers & Monitoring (10-15%)","Configure Azure DNS zones, Public and Internal Layer-4 Load Balancers, Azure Monitor Log Analytics (KQL), Alert Rules + Action Groups, Azure Backup, and Site Recovery.","Stage 2 (Week 7). Traffic routing, KQL log analysis, and business continuity/disaster recovery (BCDR).",["Azure Load Balancer (L4): frontend IP, backend pool, health probes, and load-balancing rules","Log Analytics & KQL: central log workspace queried with Kusto Query Language","Recovery Services Vault vs. Backup Vault: VMs/SQL/Files vs. Blobs/Disks/PostgreSQL","Azure Site Recovery (ASR): cross-region VM replication, test failover, and failback"],"az network lb create -g az104-gov -n lb-web --sku Standard\naz backup vault create -g az104-gov -n bvault-demo -l eastus\naz monitor activity-log list -g az104-gov -o table","Configure a Standard Load Balancer with a health probe, trigger a CPU alert, and test VM backup/restore."],
+["AZ-104 W8: Case Studies & Exam Readiness","Master multi-tab AZ-104 case studies, interactive drag-and-drop questions, time management (100 minutes), and clean up all lab resource groups.","Stage 2 (Week 8). Final exam simulation aiming for 80%+ on practice assessments before scheduling.",["Case Study Strategy: read the requirements & constraints tabs first before the background story","Passing Score: 700 out of 1000 (scaled score; no penalty for guessing)","Free Annual Renewal: online unproctored assessment on Microsoft Learn within 6 months of expiry","Lab Cleanup Rule: always delete demo resource groups to preserve subscription credits"],"az group list -o table\naz group delete -n az104-gov --yes --no-wait","Complete two timed AZ-104 practice tests, review every weak domain, and delete all lab resource groups."]]}
 };
-var EXTRA={
-base:[
-["Everything is a file or a process. The shell reads your command, finds the program, runs it and prints the result. Pipes like | feed one command’s output into the next.","A web server crashes at night. You log in, read the log with tail -f, find the error and restart the service.",["Running rm -rf with sudo without checking the path first","Using chmod 777 to silence a permission error instead of fixing it"]],
-["Your computer asks DNS for an IP, opens a connection to a port on that IP, and a firewall checks whether the traffic is allowed. Data travels in small packets.","Your site works on your laptop but not for friends. The port is closed in the firewall, or the app listens only on localhost.",["Opening every port to the whole internet","Forgetting that localhost means this machine only"]],
-["Each commit stores a snapshot and points to the one before it, forming a chain. Branches are labels on that chain, so they are cheap to create and merge.","You break the site while editing. git log finds the last good commit and git restore brings the file back.",["Committing passwords or keys, which stay in history even after you delete them","Writing messages like fix or update that explain nothing"]],
-["Docker builds an image in layers from a Dockerfile. Running it starts an isolated process with its own filesystem that shares the host’s kernel, so it starts in seconds.","A teammate needs your app. Instead of a long setup guide, you give them the image and one run command.",["Keeping important data inside a container without a volume","Using the latest tag in production, which can change under you"]]],
-aws:[
-["Every request is checked against policies. Access is denied unless a policy allows it, and an explicit deny always wins. Services get permissions through roles instead of stored keys.","An EC2 server must read one S3 bucket. You give it a role with read access to that bucket only.",["Using the root account, or giving AdministratorAccess to everyone","Pasting access keys into code or GitHub"]],
-["AWS starts a virtual machine from an AMI on a physical host. You pay while it runs. Its disk is an EBS volume that can outlive the instance if you keep it.","You run a small web app on a t3.micro behind a security group that allows only ports 80 and 443.",["Leaving instances running after practice and getting a bill","Opening SSH port 22 to the whole internet"]],
-["You send a file to a bucket under a key such as photos/me.jpg. S3 stores it across several data centres, so it is very durable. It stays private until you grant access.","A photo site keeps uploads in S3 and serves them through a CDN, while the database holds only the file names.",["Making a bucket public by accident and leaking data","Skipping lifecycle rules, so old files keep costing money"]],
-["A VPC has an IP range, such as 10.0.0.0/16, cut into subnets. A public subnet routes to an internet gateway. A private subnet does not, so servers there cannot be reached directly.","The web server sits in a public subnet while the database sits in a private one that only the web server can reach.",["Putting databases in a public subnet","Choosing overlapping IP ranges, which blocks connecting networks later"]],
-["AWS runs the database engine on a managed instance, takes automatic backups and applies patches. With Multi-AZ it keeps a standby and switches over if the main one fails.","A shop keeps its orders in RDS Postgres, with daily backups kept for seven days.",["Making the database publicly accessible","Skipping backups, or never testing a restore"]],
-["You upload code and set a trigger. When the event arrives, AWS starts a runtime, runs your function and bills for the milliseconds used. Many copies can run at once.","When a photo lands in S3, a Lambda function makes a thumbnail and saves it next to the original.",["Setting a short timeout for slow work","Giving the function a role with far more access than it needs"]],
-["Services send metrics and logs to CloudWatch automatically. You build alarms on metrics and can send an email or start an action when a limit is crossed.","An alarm tells you when error logs jump after a deploy, so you can roll back quickly.",["Never setting alarms, so you learn about outages from users","Keeping logs forever without a retention period"]],
-["Terraform compares your code with its state file, shows a plan, and calls the cloud APIs to make reality match. CI/CD runs tests and this deploy step on every push.","A pull request changes a server size. The pipeline shows the plan, a teammate approves, and apply updates it.",["Committing the state file or secrets to Git","Changing resources by hand in the console, so code and reality drift apart"]]],
-azure:[
-["You sign in to a tenant. Role assignments at the subscription, resource group or resource level decide what you can do, and lower levels inherit from higher ones.","A developer gets Contributor on one resource group only, so they cannot touch production.",["Giving Owner at subscription level to everyone","Mixing dev and production resources in one resource group"]],
-["Azure creates the VM on a host with a disk and a network card. You pay for compute while it runs. Deallocating stops compute charges, but disks still cost money.","A team hosts an older app on a VM in a private subnet behind a load balancer.",["Shutting down from inside the OS, which keeps billing, instead of deallocating","Leaving RDP or SSH open to all addresses"]],
-["Data goes into a container inside a storage account, and each blob has a URL. Access uses keys, SAS tokens or Entra roles. Tiers trade price against access speed.","A company archives yearly logs in the archive tier, which costs very little to keep.",["Sharing the account key instead of a limited SAS token","Leaving a container open to anonymous access"]],
-["A VNet has an address space split into subnets. NSGs filter traffic by port and address. Services reach each other inside the VNet without crossing the public internet.","The app subnet may talk to the database subnet on port 5432 and nothing else.",["Allowing any source in NSG rules","Choosing overlapping address ranges that block peering later"]],
-["Azure runs the engine, patches it and takes backups automatically, with point-in-time restore. You choose a size and storage and connect with a normal connection string.","A web app stores customers in Azure Database for PostgreSQL and restores to yesterday after a bad update.",["Allowing all IP addresses in the firewall","Keeping the admin password in code"]],
-["A trigger such as an HTTP request or a timer starts your function. On the Consumption plan Azure adds or removes instances for you and bills per execution.","A timer function runs every night to clean old files from a storage account.",["Long-running work that hits the timeout","Keeping state inside the function instead of in storage"]],
-["Resources send metrics and logs to Monitor. You query logs in a Log Analytics workspace using KQL, and action groups send emails or run automation when an alert fires.","An alert tells you when a VM’s CPU stays above 90 percent for ten minutes.",["Collecting every log at high volume, which gets expensive","Creating alerts with no action group, so nobody is told"]],
-["Bicep compiles to an ARM template. Azure reads it and creates or updates resources to match. A pipeline runs the deploy on each merge and records every change.","A pipeline deploys the same Bicep file to dev, then test, then production, with different parameters.",["Hard-coding secrets in templates","Editing resources manually after a deploy"]]],
-gcp:[
-["IAM binds a member to a role on a resource. Roles are inherited from organisation to folder to project. Apps use service accounts, not human logins.","A Cloud Run service uses its own service account that may read one bucket and nothing else.",["Using the Owner role for daily work","Downloading service account keys when an attached identity would do"]],
-["You pick a machine type, an image and a zone. The VM boots in seconds and is billed per second, with discounts for steady use. A persistent disk keeps data between restarts.","A game server runs on a VM in the evening and is stopped overnight to save money.",["Leaving VMs running after practice","Choosing the wrong zone and paying extra to move data later"]],
-["Objects live in a bucket with a globally unique name. Access uses IAM, and storage classes such as Standard, Nearline and Archive trade price against how often you read.","A data team keeps raw files in Cloud Storage and loads them into BigQuery for analysis.",["Granting allUsers access to a bucket by accident","Never setting lifecycle rules to move or delete old data"]],
-["A VPC network is global, and each subnet belongs to one region. Firewall rules apply to the whole network by tag or service account. Private Google Access lets private VMs reach Google services.","VMs in different regions share one VPC and talk privately without extra routing.",["Keeping the default network with its open rules in production","Allowing 0.0.0.0/0 on SSH"]],
-["Google runs the database VM, backups and patches. High availability adds a standby in another zone. Apps connect over a private IP or through the Cloud SQL Auth Proxy.","A Cloud Run app connects to Cloud SQL through the proxy, and the database is never exposed to the internet.",["Using a public IP without strict allowed networks","Choosing a tiny tier for production traffic"]],
-["You give Cloud Run a container image. It starts copies when requests arrive, scales up with load and scales to zero when idle, so you pay only while handling requests.","You push your Nginx Docker image and get a public HTTPS URL in about a minute.",["Saving files on the container disk, which is lost on restart","Forgetting to limit the maximum number of instances"]],
-["Google collects metrics and logs from its services automatically. You build dashboards and alert policies, and Logs Explorer lets you filter logs with simple queries.","An alert policy emails you when a Cloud Run service returns many 500 errors.",["Setting thresholds so low that alerts get ignored","Not exporting logs you must keep for audits"]],
-["A push to Git fires a build trigger. Cloud Build runs the steps in cloudbuild.yaml inside containers, pushes the image to Artifact Registry and can deploy it to Cloud Run.","Every merge to main builds the image, runs tests and deploys the new version automatically.",["Giving the build service account Owner rights","Not pinning the versions of tools used in build steps"]]]
-};
+
 var EXTRA={
 base:[
 ["Everything is a file or a process. The shell reads your command, finds the program, runs it and prints the result. A pipe, written as the vertical bar, sends one command output into the next.","A web server crashes at night. You log in, read the log with tail -f, find the error and restart the service.",["Running rm -rf with sudo without checking the path first","Using chmod 777 to hide a permission error instead of fixing it"]],
 ["Your computer asks DNS for an IP, opens a connection to a port on that IP, and a firewall checks whether the traffic is allowed. Data travels in small packets.","Your site works on your laptop but not for friends. The port is closed in the firewall, or the app listens only on localhost.",["Opening every port to the whole internet","Forgetting that localhost means this machine only"]],
 ["Each commit stores a snapshot and points to the one before it, forming a chain. Branches are labels on that chain, so they are cheap to create and merge.","You break the site while editing. git log finds the last good commit and git restore brings the file back.",["Committing passwords or keys, which stay in history even after you delete them","Writing messages like fix or update that explain nothing"]],
-["Docker builds an image in layers from a Dockerfile. Running it starts an isolated process with its own filesystem that shares the host kernel, so it starts in seconds.","A teammate needs your app. Instead of a long setup guide, you give them the image and one run command.",["Keeping important data inside a container without a volume","Using the latest tag in production, which can change under you"]]],
+["Docker builds an image in layers from a Dockerfile. Running it starts an isolated process with its own filesystem that shares the host kernel, so it starts in seconds.","A teammate needs your app. Instead of a long setup guide, you give them the image and one run command.",["Keeping important data inside a container without a volume","Using the latest tag in production, which can change under you"]],
+["Terraform reads .tf files, builds a dependency graph, compares desired configuration against the state file, and calls cloud APIs to create, update, or destroy resources.","Instead of manually creating 10 servers and firewall rules in AWS or Azure, you run terraform apply and get the exact same environment in minutes.",["Committing terraform.tfstate or secret variables into a public Git repository","Editing cloud resources manually in the web console after Terraform created them"]],
+["Kubernetes schedules containers (wrapped in Pods) onto worker nodes and automatically restarts crashed containers or scales replicas. CI/CD runs tests and builds images on every push.","When you push code to GitHub, a workflow builds a new Docker image, pushes it to a registry, and rolls out the update with zero downtime.",["Running stateful databases in Kubernetes without persistent volumes","Deploying directly to production without automated checks or health probes"]]],
 aws:[
 ["Every request is checked against policies. Access is denied unless a policy allows it, and an explicit deny always wins. Services get permissions through roles instead of stored keys.","An EC2 server must read one S3 bucket. You give it a role with read access to that bucket only.",["Using the root account, or giving AdministratorAccess to everyone","Pasting access keys into code or GitHub"]],
 ["AWS starts a virtual machine from an AMI on a physical host. You pay while it runs. Its disk is an EBS volume that can outlive the instance if you keep it.","You run a small web app on a t3.micro behind a security group that allows only ports 80 and 443.",["Leaving instances running after practice and getting a bill","Opening SSH port 22 to the whole internet"]],
@@ -173,6 +224,7 @@ gcp:[
 ["Google collects metrics and logs from its services automatically. You build dashboards and alert policies, and Logs Explorer lets you filter logs with simple queries.","An alert policy emails you when a Cloud Run service returns many 500 errors.",["Setting thresholds so low that alerts get ignored","Not exporting logs you must keep for audits"]],
 ["A push to Git fires a build trigger. Cloud Build runs the steps in cloudbuild.yaml inside containers, pushes the image to Artifact Registry and can deploy it to Cloud Run.","Every merge to main builds the image, runs tests and deploys the new version automatically.",["Giving the build service account Owner rights","Not pinning the versions of tools used in build steps"]]]
 };
+
 var DEEP={
 base:[
 {deep:["Linux is an operating system kernel plus a set of tools, most of them from GNU. Almost every server, container and cloud VM you will meet runs Linux, so being comfortable in a terminal is the first real skill in DevOps. The terminal is not a toy: a single command can start or stop a service on hundreds of machines.","Every program on Linux runs as a process with an owner, a set of permissions and a working folder. Files are organised in one tree that starts at the slash, so /etc holds settings, /var/log holds logs, /home holds user folders and /usr holds installed programs. Knowing where things live is half the battle when something breaks.","Permissions use three groups, owner, group and everyone, each with read, write and execute bits. The command ls -l shows them as a string like -rwxr-xr--. Changing them with chmod is a daily task, but giving 777 to fix a problem only hides the real cause."],
@@ -186,7 +238,13 @@ steps:["Create a folder, run git init inside it, and check with git status that 
 qa:["What is the difference between git pull and git fetch? Fetch downloads changes but does not apply them. Pull downloads and merges them into your branch in one step.","Why must secrets stay out of Git? Deleting a file does not remove it from history. Anyone who clones the repository can still read old commits, so rotate any leaked key straight away.","What does HEAD mean? HEAD is a pointer to the commit you are currently on. HEAD~1 means the commit just before it."]},
 {deep:["Docker uses Linux features to isolate processes. Namespaces give each container its own view of processes, network and files. Control groups limit how much CPU and memory it may use. Together they make a container look like a small separate machine, while it actually shares the host kernel. That is the main difference from a virtual machine, which runs a complete guest kernel.","An image is built from a Dockerfile, one instruction at a time, and each instruction becomes a read-only layer. Layers are cached, so rebuilding after a small change is fast. A container adds one thin writable layer on top of the image. When you delete the container, that layer is gone, which is why data needs a volume.","The Docker daemon is the background service that builds images and starts containers. The docker command only sends requests to it. Images are pulled from registries such as Docker Hub, which is why docker run nginx worked on a fresh machine. Compose sits above this and describes several containers in one file."],
 steps:["Run docker run hello-world and read each line of its output to see the steps Docker took.","Start Nginx with docker run -d -p 8080:80 --name web1 nginx, then check it with docker ps.","Read its logs with docker logs web1, then open a shell inside it with docker exec -it web1 sh and run ls /usr/share/nginx/html.","Mount a folder with -v, edit the file on your computer and refresh the browser to see the change at once.","Write a Dockerfile that copies your page into the image, build it with docker build -t mysite ., and run it.","Stop and remove everything with docker rm -f web1 and docker compose down, then list images with docker images and remove an unused one with docker rmi."],
-qa:["Is a container a virtual machine? No. A VM has its own kernel and boots like a computer. A container shares the host kernel and starts in about a second.","Why use the alpine tag? Alpine is a very small base image, so downloads are quicker and there is less to patch.","Why does the container lose data when removed? Its writable layer is deleted with it. Use a named volume, as in our Postgres setup, to keep data."]}
+qa:["Is a container a virtual machine? No. A VM has its own kernel and boots like a computer. A container shares the host kernel and starts in about a second.","Why use the alpine tag? Alpine is a very small base image, so downloads are quicker and there is less to patch.","Why does the container lose data when removed? Its writable layer is deleted with it. Use a named volume, as in our Postgres setup, to keep data."]},
+{deep:["Terraform is an Infrastructure as Code (IaC) tool that lets you define servers, networks, databases, and IAM rules in human-readable configuration files. Instead of clicking through cloud dashboards by hand, you write what you want and Terraform figures out how to reach that state.","Terraform works through a four-step lifecycle: init downloads the cloud provider plugins, plan compares your code against the current state file and shows what will be added or changed, apply calls the cloud APIs to make those changes, and destroy tears everything down cleanly.","In team environments, the terraform.tfstate file is stored remotely (such as in an S3 bucket or Azure Blob container with state locking) so two engineers never overwrite each other's infrastructure changes at the same time."],
+steps:["Install Terraform on your Linux machine and verify with terraform -version.","Create a folder named tf-demo and write a main.tf file declaring a local_file resource or a cloud storage bucket.","Run terraform init to download the required provider plugin.","Run terraform plan and read the + symbols showing what Terraform intends to create.","Run terraform apply, type yes, and inspect the generated terraform.tfstate file.","Run terraform destroy to clean up everything you created."],
+qa:["Why is Infrastructure as Code important in DevOps? It eliminates manual configuration drift, allows peer review of infrastructure via Git pull requests, and lets you spin up identical dev, staging, and prod environments.","What happens if you lose the state file? Terraform loses track of which real cloud resources it manages, which can cause duplicate creations or orphaned resources.","What is the difference between Terraform and Ansible? Terraform excels at provisioning cloud infrastructure (VMs, VPCs, buckets), while Ansible excels at configuring software inside servers."]},
+{deep:["While Docker runs containers on a single host, Kubernetes (K8s) orchestrates containers across a cluster of machines. It handles self-healing (restarting failed containers), horizontal scaling, service discovery, and rolling updates without downtime.","In Kubernetes, you declare desired state in YAML manifests. A Deployment ensures a specific number of Pod replicas stay running, and a Service exposes those Pods behind a stable IP or load balancer.","CI/CD (Continuous Integration and Continuous Deployment) connects your Git repository to your runtime. On every push to main, a pipeline such as GitHub Actions automatically runs tests, builds a Docker image, pushes it to a container registry, and deploys the updated version."],
+steps:["Review a Kubernetes Deployment YAML specifying 2 replicas of an nginx container on port 80.","Use kubectl get nodes, kubectl get pods, and kubectl get services to inspect cluster state.","Check pod logs with kubectl logs <pod-name> and inspect events with kubectl describe pod <pod-name>.","Create a .github/workflows/deploy.yml file in a Git repository to automate steps on git push.","Trace how a commit hash tags a Docker image so every deployment is traceable back to exact code."],
+qa:["When do you need Kubernetes instead of plain Docker Compose? When you need multi-node high availability, automated failover, auto-scaling under traffic spikes, and zero-downtime rolling releases.","What is a Pod in Kubernetes? A Pod is the smallest deployable unit in Kubernetes; it wraps one or more tightly coupled containers sharing network and storage.","What is the difference between CI and CD? Continuous Integration automatically builds and tests code on every commit; Continuous Delivery/Deployment automatically releases validated builds to staging or production."]}
 ],
 aws:[
 {deep:["IAM is the security core of AWS. Every API call is made by a principal, which can be a user, a role or a service, and AWS checks the request against the policies attached to that principal. Access is denied by default, a policy must explicitly allow an action, and an explicit deny always wins over an allow.","Long-term access keys are a common source of breaches. The better pattern is roles: a service such as EC2 or Lambda assumes a role and receives short-lived credentials automatically. Groups make it easy to give the same permissions to many users, and the root account should be locked away with MFA and used only for billing and a few special tasks.","Policies are JSON documents with a list of statements, each naming an effect, actions, and resources. Least privilege means granting only the actions a job needs on only the resources it touches, and reviewing that list over time."],
@@ -201,7 +259,7 @@ qa:["Why is my bucket name taken? Bucket names are unique across all AWS account
 {deep:["A VPC is your private network in AWS. You give it an IP range such as 10.0.0.0/16 and split it into subnets, each living in one availability zone. A subnet is public when its route table sends 0.0.0.0/0 to an internet gateway. A private subnet has no such route, so its resources cannot be reached from the internet directly.","Traffic between subnets is routed by route tables, and filtering happens at two levels. Network ACLs are stateless rules on a subnet. Security groups are stateful rules on an instance and are the usual tool. Good design puts web servers in public subnets behind a load balancer and keeps databases and internal services in private subnets.","To reach the internet from a private subnet, for example to download updates, you place a NAT gateway in a public subnet and route the private subnet through it. VPC peering or Transit Gateway connects networks, and VPC endpoints let private subnets reach S3 or other services without using the internet."],
 steps:["Open the VPC console and review the default VPC, its subnets and its route table.","Create a VPC with 10.0.0.0/16, add one public and one private subnet in different zones.","Create an internet gateway, attach it to the VPC, and add a route from the public route table to 0.0.0.0/0 through the gateway.","Launch an instance in the public subnet and one in the private subnet, then try to SSH from your computer to the private one, and see that it fails.","Clean up by deleting the instances, then the gateway, subnets and VPC in that order."],
 qa:["Why can my private instance not reach the internet? A private subnet has no route to an internet gateway. Add a NAT gateway if it needs outbound access.","What is the difference between a security group and a network ACL? Security groups are stateful and attach to instances. Network ACLs are stateless and attach to subnets.","Why does CIDR matter? If two networks use overlapping ranges, you cannot connect them later, so plan the ranges before you create anything."]},
-{deep:["Amazon RDS runs managed relational databases such as PostgreSQL, MySQL and SQL Server. AWS handles the operating system, patching, backups and the database engine installation. You still choose the instance class, storage, networking and parameter settings, and you still design the schema and queries. Managed does not mean you can ignore performance.","With Multi-AZ, RDS keeps a synchronous standby in another zone and fails over automatically if the primary is lost. Read replicas are separate, asynchronous copies that help spread read traffic. Automated backups keep point in time recovery within a retention window, and manual snapshots live until you delete them.","Connections use an endpoint name and the database port, and access should come only from application security groups in private subnets. Credentials belong in Secrets Manager or IAM database authentication, not in code. Parameter groups hold engine settings, and maintenance windows control when patches happen."],
+{deep:["Amazon RDS runs managed relational databases such as PostgreSQL, MySQL and SQL Server. AWS handles the operating system, patching, backups and the engine installation. You still choose the instance class, storage, networking and parameter settings, and you still design the schema and queries. Managed does not mean you can ignore performance.","With Multi-AZ, RDS keeps a synchronous standby in another zone and fails over automatically if the primary is lost. Read replicas are separate, asynchronous copies that help spread read traffic. Automated backups keep point in time recovery within a retention window, and manual snapshots live until you delete them.","Connections use an endpoint name and the database port, and access should come only from application security groups in private subnets. Credentials belong in Secrets Manager or IAM database authentication, not in code. Parameter groups hold engine settings, and maintenance windows control when patches happen."],
 steps:["Create a small PostgreSQL instance in a private subnet, with a security group that allows port 5432 only from your app.","Wait for the endpoint to appear, then connect with psql -h endpoint -U postgres from an instance in the same VPC.","Create a table, insert a row and read it back, the same way we did with the local Postgres container.","Take a manual snapshot and list it with aws rds describe-db-snapshots.","Delete the instance with a final snapshot option, then confirm the snapshot appears in the list."],
 qa:["Can I connect to RDS from my laptop? Only if the database is publicly accessible and your IP is allowed, which is a risk. A private setup with a bastion or VPN is safer.","What is the difference between Multi-AZ and read replicas? Multi-AZ is for availability and failover. Read replicas are for scaling reads, and failover to them is manual.","Why does RDS cost more than a VM running Postgres? You pay for the managed service, backups, patching and high availability, which saves operations time."]},
 {deep:["Lambda runs your code in response to events, without any server you manage. You upload a function, choose a runtime such as Python or Node, set memory and a timeout, and attach a trigger such as an S3 upload, an API Gateway request, a queue message or a schedule. AWS creates execution environments as needed and bills per request and per millisecond of compute.","Each invocation is isolated, and environments are reused for a while, so anything you set up outside the handler is kept warm. The first call to a cold environment is slower, which is called a cold start. Keep handlers small, reuse connections, and avoid long-running work that approaches the timeout limit, which is at most fifteen minutes.","Permissions come from the function execution role, which should allow only the actions the function needs. Logs go automatically to CloudWatch Logs. Environment variables hold configuration, and for secrets you use Secrets Manager or Parameter Store rather than plain text."],
@@ -267,55 +325,532 @@ steps:["Write a main.bicep that creates a storage account with a parameter for i
 qa:["What is the difference between Bicep and Terraform? Bicep is Azure-only and built into the platform. Terraform works across many clouds and keeps its own state.","Why use what-if? It shows exactly what will change before you deploy, which prevents surprises.","Where should secrets go? In Key Vault, referenced from the template, never typed into the Bicep file."]}
 ]
 };
+
+function getTopicSupplement(k,i){
+  var d=D[k],s=d.s[i];
+  var x=(EXTRA[k]||[])[i];
+  var dp=(DEEP[k]||[])[i];
+  if(x&&dp)return {extra:x,deep:dp};
+  if(k==="cert"&&i===5){
+    return {
+      extra:[
+        "Azure Container Registry (ACR) stores private container images with geo-replication and ACR Tasks builds. Azure Container Instances (ACI) runs standalone containers fast with per-second billing, while Azure Container Apps adds serverless Kubernetes-backed autoscaling (including KEDA event triggers), ingress traffic splitting, and revisions.",
+        "Instead of provisioning and patching a full VM just to run your ~/site Docker image, you build the image in ACR with az acr build and deploy it straight to Azure Container Apps with an HTTPS URL.",
+        [
+          "Using ACI for multi-container microservices that need HTTP traffic splitting or KEDA autoscaling instead of Azure Container Apps.",
+          "Enabling the ACR admin user in production instead of assigning the AcrPull RBAC role via Managed Identity."
+        ]
+      ],
+      deep:{
+        deep:[
+          "Microsoft added Azure Container Registry (ACR), Azure Container Instances (ACI), and Azure Container Apps directly into the AZ-104 compute objectives because modern cloud administrators routinely run containerized workloads without managing full Kubernetes clusters.",
+          "ACR acts as your private Docker registry inside Azure. With ACR Tasks (az acr build), Azure builds your Dockerfile in the cloud even if Docker isn't running locally, and stores the tagged image securely.",
+          "Choosing the right container runtime is a frequent AZ-104 scenario: pick ACI for quick single-container jobs or isolated tasks, pick Azure Container Apps for event-driven microservices and scale-to-zero web APIs, and pick AKS when you need full Kubernetes control-plane access."
+        ],
+        steps:[
+          "Create a resource group with az group create -n az104-containers -l eastus.",
+          "Create a Basic-tier ACR instance with az acr create -g az104-containers -n mjroadmapacr$RANDOM --sku Basic.",
+          "Inside ~/site, build and push your image directly in Azure using az acr build --registry <acr-name> --image mj-site:v1 .",
+          "Test a single container launch with Azure Container Instances (ACI) or deploy an auto-scaling revision with az containerapp up.",
+          "Verify container logs and replica scaling rules in the Azure Portal, then run az group delete -n az104-containers --yes --no-wait."
+        ],
+        qa:[
+          "When should I choose Azure Container Apps over Azure Container Instances (ACI)? Choose Azure Container Apps when you need HTTP ingress, revision traffic splitting, KEDA event-driven autoscaling, or Dapr integration; choose ACI for simple, single-container tasks.",
+          "How should Azure Container Apps or ACI authenticate to pull private images from ACR? Assign a Managed Identity to the container workload and grant it the AcrPull RBAC role on the registry.",
+          "Can az acr build build a Docker image if my local Docker daemon is stopped? Yes—az acr build uploads your context folder to Azure and builds the image remotely on ACR Tasks."
+        ]
+      }
+    };
+  }
+  return {
+    extra:[
+      "In "+d.n+", "+s[0]+" fits into the 2026 Microsoft certification architecture by separating identity, policy guardrails, and operational execution. Azure evaluates RBAC scope inheritance, policy definitions, and resource locks together before allowing changes.",
+      "Before sitting the exam or deploying a workload, verify "+s[0]+" in an isolated demo resource group using Azure CLI and the Portal, inspect effective rules, and delete test resources afterward.",
+      [
+        "Confusing RBAC (who can perform actions), Azure Policy (what resource configurations are allowed), and Resource Locks (preventing delete or modify).",
+        "Leaving test VMs, public IPs, or storage accounts active after finishing a lab instead of deleting the resource group."
+      ]
+    ],
+    deep:{
+      deep:[
+        s[0]+" is a core pillar of the 2026 "+d.n+" track. "+s[1]+" Understanding how it connects to Entra ID, networking, and cost management prevents real-world outages and helps you eliminate wrong exam distractors quickly.",
+        "When reviewing "+s[0]+", pay close attention to scope boundaries (Management Group -> Subscription -> Resource Group -> Resource), default security settings, and SLA/redundancy guarantees.",
+        "In production environments, administrators automate "+s[0]+" checks with Azure CLI, Bicep templates, and Azure Monitor alerts so every environment stays compliant and recoverable."
+      ],
+      steps:[
+        "Open the Azure Portal or Azure Cloud Shell and inspect existing settings related to "+s[0]+".",
+        "Run the reference Azure CLI command shown in the commands block to verify your subscription context and resource state.",
+        "Create an isolated demo resource group, test the core configuration for "+s[0]+", and verify expected behavior.",
+        "Review Activity Logs or effective permissions/rules to confirm changes were recorded accurately.",
+        "Delete any temporary lab resource groups with az group delete when done so your Azure credits stay protected."
+      ],
+      qa:[
+        "How is "+s[0]+" tested in 2026 Microsoft certification exams? Scenario questions present specific cost, security, or availability constraints and ask you to pick the simplest, least-privilege Azure solution.",
+        "What should I verify first when "+s[0]+" behaves unexpectedly? Check RBAC role assignments, scope inheritance, Azure Policy blocks, Resource Locks, and NSG rules.",
+        "How does "+s[0]+" connect to other Azure services? Every Azure resource relies on Microsoft Entra ID for identity, Azure Resource Manager (ARM/Bicep) for deployment, and Azure Monitor for telemetry."
+      ]
+    }
+  };
+}
+
+var QUIZ=[
+{q:"Which command shows the folder you are in?",o:["ls","pwd","cd","mkdir"],a:1},
+{q:"What does chmod 640 give the owner?",o:["Nothing","Read and write","Execute only","Read only"],a:1},
+{q:"Which service manager is used on most modern Linux systems?",o:["systemd","cron","Docker","Git"],a:0},
+{q:"What does git commit do?",o:["Uploads to GitHub","Saves a snapshot of staged changes","Deletes a branch","Creates a remote"],a:1},
+{q:"Which flag runs a container in the background?",o:["-p","-v","-d","-it"],a:2},
+{q:"What is a Docker image?",o:["A running container","A read-only template","A network","A volume"],a:1},
+{q:"Which file lists the services in a Compose setup?",o:["Dockerfile","docker-compose.yml","index.html","main.tf"],a:1},
+{q:"What does a Kubernetes readiness probe decide?",o:["When to restart a container","Whether a pod can receive traffic","Which node runs a pod","How much memory to use"],a:1},
+{q:"Which Kubernetes object ensures a target number of Pod replicas stay running?",o:["ConfigMap","Deployment","Secret","Ingress"],a:1},
+{q:"What does terraform init do?",o:["Destroys cloud resources","Downloads provider plugins and initializes the working directory","Pushes code to GitHub","Starts a Docker container"],a:1},
+{q:"Where should Terraform state be stored for team projects?",o:["Inside a public Git repo","In a remote backend with state locking (such as S3 or Azure Blob)","Only in /tmp","Inside Dockerfile"],a:1},
+{q:"What is the main purpose of a CI/CD pipeline?",o:["Manual SSH logins","Automating build, test, and deployment steps on code changes","Replacing DNS servers","Formatting hard drives"],a:1},
+{q:"In AWS, what is an IAM role for?",o:["Storing files","Giving a service temporary permissions","Creating a VPC","Running a database"],a:1},
+{q:"What does an AWS availability zone represent?",o:["A country","A separate data centre in a region","A billing plan","A DNS record"],a:1},
+{q:"What is the Azure hierarchy from top to bottom?",o:["Resource group, subscription, resource","Subscription, resource group, resource","Resource, subscription, group","Group, resource, subscription"],a:1},
+{q:"Which Azure container service adds serverless KEDA autoscaling, ingress, and traffic splitting across revisions?",o:["Azure Container Apps","Azure Container Instances","Azure Batch","Azure Disk Storage"],a:0},
+{q:"In GCP, what does a project hold?",o:["Only billing","Resources, APIs and access settings","Only storage","Only DNS"],a:1},
+{q:"What does a service account represent in GCP?",o:["A person","An identity for an application","A region","A bucket"],a:1},
+{q:"What does terraform plan do?",o:["Deletes everything","Previews changes without making them","Creates a state file","Pushes to GitHub"],a:1},
+{q:"Which command maps host port 8080 to container port 80 in Docker?",o:["docker run -p 8080:80 nginx","docker run -v 8080:80 nginx","docker build 8080:80","docker ps 8080:80"],a:0}
+];
+
+function showQuiz(){
+  document.body.dataset.c="base";panel.innerHTML="";panel.style.removeProperty("--s");
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected","false")});
+  Array.prototype.forEach.call(tabs.children,function(b){if(b.textContent==="Quiz")b.setAttribute("aria-selected","true")});
+  panel.appendChild(el("h2","","Cloud & DevOps Quiz"));
+  panel.appendChild(el("p","lead","20 questions across Linux, Git, Docker, Terraform, Kubernetes, CI/CD, AWS, Azure, and GCP. Pick an answer, then check your score."));
+  var st={},list=el("div","");
+  QUIZ.forEach(function(item,qi){
+    var card=el("div","card");card.style.setProperty("--s","var(--a)");card.style.marginBottom="14px";
+    card.appendChild(el("h3","",(qi+1)+". "+item.q));
+    var row=el("div","");row.style.cssText="display:grid;gap:8px;margin-top:10px";
+    item.o.forEach(function(t,oi){
+      var b=el("button","",t);
+      b.style.cssText="text-align:left;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
+      b.onclick=function(){st[qi]=oi;Array.prototype.forEach.call(row.children,function(x,xi){
+        x.style.borderColor=xi===oi?"var(--a)":"var(--line)";
+        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#15171c";
+      })};
+      row.appendChild(b);
+    });
+    card.appendChild(row);list.appendChild(card);
+  });
+  panel.appendChild(list);
+  var res=el("p","lead","");res.style.marginTop="14px";
+  var go=el("button","","Check my score");
+  go.style.cssText="margin-top:20px;background:var(--a);color:#000;border:0;border-radius:999px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
+  go.onclick=function(){var s=0;QUIZ.forEach(function(item,qi){var card=list.children[qi];var row=card.children[1];
+    Array.prototype.forEach.call(row.children,function(x,oi){x.disabled=true;x.style.cursor="default";
+      if(oi===item.a){x.style.background="rgba(34,197,94,.22)";x.style.borderColor="#22c55e"}
+      else if(st[qi]===oi){x.style.background="rgba(239,68,68,.22)";x.style.borderColor="#ef4444"}});
+    if(st[qi]===item.a){s++}else{card.style.borderLeftColor="#ef4444";card.style.background="rgba(239,68,68,.06)"}});
+    res.textContent="You scored "+s+" out of "+QUIZ.length+". Green is correct, red is wrong."};
+  panel.appendChild(go);panel.appendChild(res);
+  window.scrollTo(0,0);
+}
+
+var EXAMS={
+az900:{n:"AZ-900: Azure Fundamentals (2026)",short:"AZ-900",l:"Practice questions aligned with the July 2026 AZ-900 skills outline. Verify the current outline on Microsoft Learn before sitting the real exam.",q:[
+{q:"Which Azure feature lets you manage and organise resources as one deployment layer?",o:["Azure Resource Manager","Azure Monitor","Azure Advisor","Azure Storage"],a:0},
+{q:"Which pricing model charges only for what you use?",o:["Consumption-based","Fixed hardware","Licence-only","Free forever"],a:0},
+{q:"What is an availability zone?",o:["A country","A physically separate data centre inside a region","A billing plan","A DNS record"],a:1},
+{q:"Which tool helps you define Azure resources as code?",o:["Azure Monitor","Azure Bicep","Azure Advisor","Azure Policy"],a:1},
+{q:"What does Azure Policy do?",o:["Sends email alerts","Enforces rules and standards on resources","Creates virtual machines","Stores secrets"],a:1},
+{q:"Which service gives recommendations to reduce cost and improve security?",o:["Azure Advisor","Azure DNS","Azure Functions","Azure Cache"],a:0},
+{q:"What is the purpose of a resource group?",o:["A physical server","A container that holds related resources","A type of firewall","A billing invoice"],a:1},
+{q:"Which benefit describes moving from capital expenditure to operational expenditure?",o:["Scalability","Cost predictability","Capital expenditure shift","Reliability"],a:2},
+{q:"Which service collects metrics and logs across Azure resources?",o:["Azure Monitor","Azure Key Vault","Azure Backup","Azure Front Door"],a:0},
+{q:"Which identity service manages users and applications in Azure?",o:["Microsoft Entra ID","Azure Storage","Azure Firewall","Azure Kubernetes Service"],a:0}
+]},
+aws:{n:"AWS Certified Cloud Practitioner",short:"AWS CLF",l:"Practice questions in the style of the AWS foundational exam. Check the current exam guide on the AWS certification site before sitting the real exam.",q:[
+{q:"Which AWS service provides object storage?",o:["Amazon EC2","Amazon S3","Amazon RDS","AWS Lambda"],a:1},
+{q:"Which service is a managed relational database?",o:["Amazon S3","Amazon RDS","Amazon CloudWatch","Amazon VPC"],a:1},
+{q:"Under the shared responsibility model, what does AWS secure?",o:["Your application code","The cloud infrastructure","Your user passwords","Your data inside S3"],a:1},
+{q:"Which service manages users, roles and permissions?",o:["IAM","S3","Lambda","CloudFront"],a:0},
+{q:"Which service runs code without managing servers?",o:["AWS Lambda","Amazon EC2","Amazon EBS","AWS Direct Connect"],a:0},
+{q:"Which service collects metrics and logs?",o:["Amazon CloudWatch","Amazon Route 53","AWS Shield","Amazon Glacier"],a:0},
+{q:"Which tool helps estimate the cost of a planned architecture?",o:["AWS Pricing Calculator","AWS CloudTrail","Amazon Inspector","AWS Config"],a:0},
+{q:"What is an AWS Region?",o:["A single data centre","A geographic area with multiple Availability Zones","A billing account","A type of firewall"],a:1}
+]},
+gcp:{n:"Google Cloud Digital Leader",short:"GCP DL",l:"Practice questions in the style of the Google Cloud digital leadership exam. Check the official exam guide from Google Cloud before sitting the real exam.",q:[
+{q:"Which Google Cloud service stores objects such as files and backups?",o:["Cloud Storage","BigQuery","Cloud SQL","Compute Engine"],a:0},
+{q:"Which service is a serverless data warehouse for analytics?",o:["BigQuery","Cloud Run","Cloud DNS","Cloud Armor"],a:0},
+{q:"Which resource holds the resources and billing for a Google Cloud workload?",o:["Project","Bucket","Subnet","Region"],a:0},
+{q:"Which service runs containers serverless and scales to zero?",o:["Cloud Run","Compute Engine","GKE Autopilot","App Engine Flex"],a:0},
+{q:"What does Cloud IAM control?",o:["Who has which access to resources","The price of resources","The network speed","The data centre location"],a:0},
+{q:"Which platform is used to build and deploy machine learning models?",o:["Vertex AI","Cloud CDN","Cloud Scheduler","Cloud Tasks"],a:0},
+{q:"What is a key benefit of Google Cloud's global network?",o:["Lower latency and a private backbone","Free storage","Unlimited budgets","No need for security"],a:0},
+{q:"Which benefit does a managed service mainly offer?",o:["Less operations work for your team","More hardware to manage","Fixed prices forever","No support"],a:0}
+]},
+linux:{n:"Linux Essentials Practice",short:"Linux",l:"Practice questions on everyday Linux commands and concepts.",q:[
+{q:"Which command lists all files, including hidden ones?",o:["ls -a","cd -a","pwd -a","mkdir -a"],a:0},
+{q:"Which file stores user account information?",o:["/etc/passwd","/var/log/syslog","/home/user.conf","/tmp/users"],a:0},
+{q:"Which command shows the current directory?",o:["ls","pwd","cd","whoami"],a:1},
+{q:"Which command changes the owner of a file?",o:["chmod","chown","chgrp","umask"],a:1},
+{q:"Which command searches text for a pattern?",o:["grep","sort","cut","head"],a:0},
+{q:"Which signal asks a process to stop cleanly?",o:["SIGKILL","SIGTERM","SIGSTOP","SIGINT only"],a:1},
+{q:"Where are most system log files stored?",o:["/var/log","/etc/log","/usr/logs","/opt/logs"],a:0},
+{q:"Which command lists running processes?",o:["ps aux","df -h","ls -l","cat"],a:0}
+]},
+docker:{n:"Docker Basics Practice",short:"Docker",l:"Practice questions on core Docker concepts and commands.",q:[
+{q:"Which file defines how to build an image?",o:["Dockerfile","docker-compose.yml","index.html","main.tf"],a:0},
+{q:"Which command starts a container?",o:["docker run","docker build","docker push","docker login"],a:0},
+{q:"Which option publishes a container port to the host?",o:["-p","-v","-d","-e"],a:0},
+{q:"Which storage survives when a container is removed?",o:["A volume","The writable layer","The process list","A temporary file"],a:0},
+{q:"Which command lists running containers?",o:["docker ps","docker images","docker logs","docker info"],a:0},
+{q:"Which Dockerfile instruction sets the base image?",o:["FROM","RUN","CMD","EXPOSE"],a:0},
+{q:"Which tool defines and runs multi-container applications?",o:["Docker Compose","Docker Hub","Docker Desktop only","Kubernetes"],a:0},
+{q:"Which command removes unused images?",o:["docker image prune","docker volume ls","docker network create","docker exec"],a:0}
+]},
+tfk8s:{n:"Terraform & Kubernetes Practice",short:"TF & K8s",l:"Practice questions on Infrastructure as Code with Terraform and container orchestration with Kubernetes.",q:[
+{q:"Which Terraform command previews infrastructure changes without applying them?",o:["terraform apply","terraform plan","terraform init","terraform fmt"],a:1},
+{q:"Which file tracks the real-world resources managed by Terraform?",o:["Dockerfile","terraform.tfstate","package.json","docker-compose.yml"],a:1},
+{q:"What is the smallest deployable unit in Kubernetes?",o:["Cluster","Node","Pod","Namespace"],a:2},
+{q:"Which Kubernetes resource provides a stable network endpoint for a set of Pods?",o:["Service","Secret","ConfigMap","Volume"],a:0},
+{q:"Which command shows all running Pods in the current namespace?",o:["kubectl get pods","kubectl build pods","docker ps -k","terraform pods"],a:0},
+{q:"Which probe tells Kubernetes whether a container is alive or needs restarting?",o:["Readiness probe","Liveness probe","Startup script","Ingress rule"],a:1},
+{q:"What does terraform destroy do?",o:["Formats .tf files","Removes all resources tracked in the state file","Validates syntax only","Creates a backup"],a:1},
+{q:"Which tool runs automated CI/CD workflows directly inside a GitHub repository?",o:["GitHub Actions","PuTTY","VirtualBox","Top"],a:0}
+]}
+};
+
+function showExam(key){
+  var X=EXAMS[key];if(!X){location.hash="quiz";return}
+  document.body.dataset.c=key==="az900"?"azure":key==="aws"?"aws":key==="gcp"?"gcp":"base";
+  panel.innerHTML="";panel.style.removeProperty("--s");
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",String(b.dataset.x===key))});
+  panel.appendChild(el("h2","",X.n));
+  panel.appendChild(el("p","lead",X.l));
+  var st={},list=el("div","");
+  X.q.forEach(function(item,qi){
+    var card=el("div","card");card.style.setProperty("--s","var(--a)");card.style.marginBottom="14px";
+    card.appendChild(el("h3","",(qi+1)+". "+item.q));
+    var row=el("div","");row.style.cssText="display:grid;gap:8px;margin-top:10px";
+    item.o.forEach(function(t,oi){
+      var b=el("button","",t);
+      b.style.cssText="text-align:left;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
+      b.onclick=function(){st[qi]=oi;Array.prototype.forEach.call(row.children,function(x,xi){
+        x.style.borderColor=xi===oi?"var(--a)":"var(--line)";
+        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#15171c";
+      })};
+      row.appendChild(b);
+    });
+    card.appendChild(row);list.appendChild(card);
+  });
+  panel.appendChild(list);
+  var res=el("p","lead","");res.style.marginTop="14px";
+  var go=el("button","","Check my score");
+  go.style.cssText="margin-top:20px;background:var(--a);color:#000;border:0;border-radius:999px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
+  go.onclick=function(){var s=0;X.q.forEach(function(item,qi){var card=list.children[qi];var row=card.children[1];
+    Array.prototype.forEach.call(row.children,function(x,oi){x.disabled=true;x.style.cursor="default";
+      if(oi===item.a){x.style.background="rgba(34,197,94,.22)";x.style.borderColor="#22c55e"}
+      else if(st[qi]===oi){x.style.background="rgba(239,68,68,.22)";x.style.borderColor="#ef4444"}});
+    if(st[qi]===item.a){s++}else{card.style.borderLeftColor="#ef4444";card.style.background="rgba(239,68,68,.06)"}});
+    res.textContent="You scored "+s+" out of "+X.q.length+". Green is correct, red is wrong. Wrong questions are tinted red."};
+  panel.appendChild(go);panel.appendChild(res);
+  window.scrollTo(0,0);
+}
+
+var EXAMINFO=[
+{h:"AZ-900 quick facts (2026 outline)",t:[["Level","Foundational (optional warm-up before AZ-104)"],["Who it is for","Beginners, students, and engineers locking down Azure terminology"],["Hands-on needed","No, concepts only (no Microsoft Learn access during exam)"],["Passing score","700 out of 1000"],["Duration","45 minutes exam time (65 minutes seat time)"],["Cost","Around USD 99, varies by country"],["Renewal","Lifetime credential (does not expire)"]]},
+{h:"AZ-900 skills measured (effective July 20, 2026)",p:["Current Microsoft Learn weights. Verify before booking your exam."],o:["Describe cloud concepts (25-30%): Shared Responsibility across IaaS/PaaS/SaaS, Public/Private/Hybrid cloud, CapEx vs. OpEx, consumption pricing","Describe Azure architecture and services (35-40%): Regions, Availability Zones, Region Pairs, Entra ID, VMs, Containers, VNets, Storage redundancy (LRS/ZRS/GRS)","Describe Azure management and governance (30-35%): Pricing & TCO Calculators, Tags, RBAC vs. Azure Policy vs. Resource Locks, Azure Arc, Advisor, Service Health, Monitor"]},
+{h:"AZ-104 quick facts (2026 outline)",t:[["Level","Associate (primary DevOps & Cloud Administrator credential)"],["Who it is for","Engineers who deploy, manage, and troubleshoot Azure infrastructure"],["Hands-on needed","Yes, scenario and case-study driven"],["Passing score","700 out of 1000"],["Duration","100 minutes exam time"],["Cost","Around USD 165, varies by region"],["Prerequisites","None required (AZ-900 is optional)"],["Renewal","Free online assessment every 12 months on Microsoft Learn"]]},
+{h:"AZ-104 skills measured (effective April 17, 2026)",table:[["Skill area","Weight","Main topics"],["Manage Azure identities and governance","20-25%","Entra ID users/groups, licenses, SSPR, built-in & custom RBAC roles, Management Groups, Azure Policy, Resource Locks, Tags, Cost Alerts & Budgets"],["Implement and manage storage","15-20%","Storage accounts, LRS/ZRS/GRS redundancy, object replication, SAS tokens, Stored Access Policies, Blob tiers/lifecycle, Azure Files, AzCopy"],["Deploy and manage compute resources","20-25%","VMs, Availability Zones/Sets, VMSS autoscale, ARM/Bicep templates, Azure Container Registry (ACR), Azure Container Instances (ACI), Azure Container Apps, App Service"],["Implement and manage virtual networking","15-20%","VNets, subnets, VNet peering, UDRs, NSGs & ASGs, Azure Bastion, Service & Private Endpoints, Azure DNS, Public & Internal Load Balancers"],["Monitor and maintain Azure resources","10-15%","Azure Monitor, Log Analytics (KQL), Alert Rules & Action Groups, Network Watcher, Azure Backup (Recovery Services & Backup Vaults), Site Recovery"]]},
+{h:"AWS Cloud Practitioner & GCP Digital Leader snapshots",table:[["Certification","Focus Areas","Ideal Next Step"],["AWS Cloud Practitioner (CLF-C02)","Cloud concepts, Security & Compliance (IAM, Shared Responsibility), Technology (EC2, S3, VPC, RDS, Lambda), Billing & Pricing","AWS Solutions Architect Associate (SAA-C03)"],["Google Cloud Digital Leader","Digital transformation, Data & AI (BigQuery, Vertex AI), Infrastructure modernization (Compute Engine, Cloud Run), Trust & Security","Associate Cloud Engineer (ACE)"]]},
+{h:"AZ-104 eight-week hands-on study plan",o:["Weeks 1 & 2 (Identity & Governance): Create Entra users/groups, assign RBAC at subscription vs. RG scope, enforce Azure Policy, apply CanNotDelete locks, and configure cost budgets.","Week 3 (Storage): Create ZRS/GRS storage accounts, configure blob lifecycle rules, generate 1-hour SAS tokens, mount Azure Files, and test AzCopy.","Week 4 (Compute VMs & Bicep): Deploy Linux VMs in Availability Zones, attach data disks, configure VMSS autoscale, and deploy via Bicep what-if.","Week 5 (Containers & App Service): Build images in Azure Container Registry (az acr build), deploy to ACI and Azure Container Apps, and test App Service slots.","Week 6 (Virtual Networking): Build VNets/subnets, configure VNet peering, UDRs, NSG/ASG rules, Azure Bastion, and Private Endpoints.","Week 7 (DNS, Load Balancers & Monitoring): Configure Azure DNS, Standard Load Balancer probes, Log Analytics KQL queries, CPU alerts, and Azure Backup.","Week 8 (Case Studies & Cleanup): Take two timed 100-minute practice tests, review every topic below 80%, and run az group delete on all lab groups."]},
+{h:"DevOps Fresher Interview Readiness Checklist",o:["Linux & Networking: Explain permissions (chmod/chown), systemd vs. service, process troubleshooting (ps/top), DNS resolution, HTTP status codes, and TCP ports.","Git & Docker: Explain branching/merging, Dockerfile layers vs. containers, port mapping (-p), volumes (-v), and multi-container Compose networking.","Cloud & IaC: Explain Entra ID/IAM least privilege, public vs. private subnets, NSGs/Security Groups, ACR/Container Apps, Terraform state/plan/apply, and CI/CD pipelines."]}
+];
+
+function showInfo(){
+  document.body.dataset.c="base";panel.innerHTML="";panel.style.removeProperty("--s");
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",String(b.textContent==="Exam info"))});
+  panel.appendChild(el("h2","","Exam & Career Info: 2026 AZ-900, AZ-104, AWS, GCP & DevOps"));
+  panel.appendChild(el("p","lead","Updated 2026 exam facts, skills measured, 8-week AZ-104 study plan, and interview readiness checks. Verify current exam prices and outlines on vendor sites before booking."));
+  EXAMINFO.forEach(function(s){
+    var box=el("div","card info");box.style.display="block";box.style.marginBottom="16px";box.style.setProperty("--s","var(--a)");
+    box.appendChild(el("h3","",s.h));
+    if(s.p)s.p.forEach(function(t){box.appendChild(el("p","",t))});
+    if(s.t){var tb=el("table");s.t.forEach(function(r){var tr=el("tr");r.forEach(function(c,ci){tr.appendChild(el(ci===0?"th":"td","",c))});tb.appendChild(tr)});box.appendChild(tb)}
+    if(s.table){var tb2=el("table");s.table.forEach(function(r,ri){var tr=el("tr");r.forEach(function(c){tr.appendChild(el(ri===0?"th":"td","",c))});tb2.appendChild(tr)});box.appendChild(tb2)}
+    if(s.o){var ul=el("ul");s.o.forEach(function(t){ul.appendChild(el("li","",t))});box.appendChild(ul)}
+    panel.appendChild(box);
+  });
+  window.scrollTo(0,0);
+}
+
 var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function sc(k,i){return k==="gcp"?GC[i%4]:"var(--a)"}
 function sec(title,node){var s=el("div","sec");s.appendChild(el("h3","",title));s.appendChild(node);return s}
 function link(c,text,href){var a=el("a",c,text);a.href=href;return a}
+
+function matchesQuery(k,i,q){
+  if(!q)return true;
+  var s=D[k].s[i];
+  var sup=getTopicSupplement(k,i);
+  var hay=(D[k].n+" "+s[0]+" "+s[1]+" "+s[2]+" "+s[3].join(" ")+" "+s[4]+" "+s[5]+" "+sup.extra[0]+" "+sup.extra[1]+" "+sup.deep.deep.join(" ")).toLowerCase();
+  return hay.indexOf(q.toLowerCase())!==-1;
+}
+
+function updateProgressBadge(badgeEl,k,list){
+  var doneCount=0;
+  list.forEach(function(item){if(isDone(k,item.idx))doneCount++});
+  badgeEl.textContent=doneCount+" / "+list.length+" completed";
+}
+
 function overview(k){
   var d=D[k];
-  panel.appendChild(el("h2","",d.n));panel.appendChild(el("p","lead",d.l));
-  var f=el("ol","flow"),g=el("div","grid");
+  panel.appendChild(el("h2","",d.n));
+  panel.appendChild(el("p","lead",d.l));
+
+  var bar=el("div","toolbar");
+  var sw=el("div","search-wrap");
+  var inp=el("input","search-input");
+  inp.type="search";
+  inp.placeholder="Search all topics (e.g., ACR, Container Apps, AZ-104, volume, IAM, subnet, pod)...";
+  inp.value=searchQuery;
+
+  var clr=el("button","clear-btn","Clear");
+  var badge=el("span","progress-pill","");
+
+  var indexed=d.s.map(function(s,idx){return {s:s,idx:idx}});
+  var globalBox=el("div","global-hits");
+  globalBox.style.display="none";
+  var g=el("div","grid");
+
+  function renderGrid(){
+    g.innerHTML="";
+    globalBox.innerHTML="";
+    var q=searchQuery.trim();
+    var filtered=indexed.filter(function(item){return matchesQuery(k,item.idx,q)});
+    updateProgressBadge(badge,k,indexed);
+
+    if(q){
+      var otherHits=[];
+      Object.keys(D).forEach(function(ok){
+        if(ok===k)return;
+        D[ok].s.forEach(function(os,oi){
+          if(matchesQuery(ok,oi,q))otherHits.push({k:ok,i:oi,plat:D[ok].n,title:os[0]});
+        });
+      });
+      if(otherHits.length){
+        globalBox.style.display="block";
+        globalBox.appendChild(el("h3","","Also found in other tracks ("+otherHits.length+"):"));
+        var hl=el("div","hit-list");
+        otherHits.forEach(function(hit){
+          var chip=link("hit-chip","","#"+hit.k+"-"+hit.i+"-p1");
+          var tg=el("span","hit-tag",hit.plat);
+          chip.appendChild(tg);
+          chip.appendChild(document.createTextNode(hit.title));
+          hl.appendChild(chip);
+        });
+        globalBox.appendChild(hl);
+      }else{
+        globalBox.style.display="none";
+      }
+    }else{
+      globalBox.style.display="none";
+    }
+
+    if(!filtered.length){
+      var empty=el("p","lead","No modules in "+d.n+" matched \""+q+"\". Check the cross-track matches above or click Clear.");
+      g.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function(item){
+      var s=item.s,i=item.idx,checked=isDone(k,i);
+      var c=link("card"+(checked?" is-done":""),"","#"+k+"-"+i+"-p1");
+      c.style.setProperty("--s",sc(k,i));
+
+      var top=el("div","card-top");
+      top.appendChild(el("h3","",s[0]));
+
+      var lbl=el("label","done-label"+(checked?" checked":""));
+      var cb=el("input");
+      cb.type="checkbox";
+      cb.checked=checked;
+      cb.onclick=function(ev){ev.stopPropagation()};
+      cb.onchange=function(ev){
+        ev.stopPropagation();
+        toggleDone(k,i,cb.checked);
+        c.classList.toggle("is-done",cb.checked);
+        lbl.classList.toggle("checked",cb.checked);
+        updateProgressBadge(badge,k,indexed);
+      };
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode("Done"));
+      top.appendChild(lbl);
+
+      c.appendChild(top);
+      c.appendChild(el("p","",s[1]));
+      c.appendChild(el("div","card-meta","4 Pages · Overview · Deep Dive · Lab · Q&A →"));
+      g.appendChild(c);
+    });
+  }
+
+  inp.oninput=function(){
+    searchQuery=inp.value;
+    renderGrid();
+  };
+  clr.onclick=function(){
+    searchQuery="";
+    inp.value="";
+    renderGrid();
+    inp.focus();
+  };
+
+  sw.appendChild(inp);
+  sw.appendChild(clr);
+  bar.appendChild(sw);
+  bar.appendChild(badge);
+
+  var f=el("ol","flow");
   d.s.forEach(function(s,i){
-    var li=el("li");li.style.setProperty("--s",sc(k,i));li.appendChild(link("",s[0],"#"+k+"-"+i));f.appendChild(li);
-    var c=link("card","","#"+k+"-"+i);c.style.setProperty("--s",sc(k,i));
-    c.appendChild(el("h3","",s[0]));c.appendChild(el("p","",s[1]));g.appendChild(c);
+    var li=el("li");li.style.setProperty("--s",sc(k,i));li.appendChild(link("",s[0],"#"+k+"-"+i+"-p1"));f.appendChild(li);
   });
-  panel.appendChild(f);panel.appendChild(g);
+
+  panel.appendChild(f);
+  panel.appendChild(bar);
+  panel.appendChild(globalBox);
+  panel.appendChild(g);
+  renderGrid();
 }
-function detail(k,i){
-  var d=D[k],s=d.s[i],x=(typeof EXTRA!=="undefined"&&EXTRA[k]||[])[i]||null;
+
+function detail(k,i,pageNum){
+  var d=D[k],s=d.s[i];
+  var sup=getTopicSupplement(k,i);
+  var x=sup.extra,dp=sup.deep;
+  var p=Math.max(1,Math.min(4,pageNum||1));
+
   panel.style.setProperty("--s",sc(k,i));
-  panel.appendChild(link("back","Back to "+d.n+" roadmap","#"+k));
-  var h=el("div","hd");h.appendChild(el("h2","",s[0]));h.appendChild(el("p","",d.n+", step "+(i+1)+" of "+d.s.length));panel.appendChild(h);
-  panel.appendChild(sec("What it is",el("p","",s[1])));
-  if(x)panel.appendChild(sec("How it works",el("p","",x[0])));
-  panel.appendChild(sec("When to use it",el("p","",s[2])));
-  if(x)panel.appendChild(sec("Example",el("p","",x[1])));
-  var ul=el("ul");s[3].forEach(function(t){var li=el("li"),p=t.split(": "),b=el("strong","",p[0]);li.appendChild(b);li.appendChild(document.createTextNode(": "+p.slice(1).join(": ")));ul.appendChild(li)});
-  panel.appendChild(sec("Key terms",ul));
-  panel.appendChild(sec("Commands to know",el("code","",s[4])));
-  if(x){var mu=el("ul");x[2].forEach(function(t){mu.appendChild(el("li","",t))});panel.appendChild(sec("Mistakes to avoid",mu))}
-  var dp=(typeof DEEP!=="undefined"&&DEEP[k]||[])[i]||null;
-  if(dp){var dd=el("div");dp.deep.forEach(function(t){dd.appendChild(el("p","",t))});panel.appendChild(sec("Deep dive",dd));
-    var ol=el("ol");dp.steps.forEach(function(t){ol.appendChild(el("li","",t))});panel.appendChild(sec("Step by step practice",ol));
-    var qu=el("ul");dp.qa.forEach(function(t){qu.appendChild(el("li","",t))});panel.appendChild(sec("Common questions",qu))}
-  panel.appendChild(sec("Try this first",el("p","",s[5])));
+  panel.appendChild(link("back","← Back to "+d.n+" roadmap","#"+k));
+
+  var h=el("div","hd");
+  h.appendChild(el("h2","",s[0]));
+  h.appendChild(el("p","",d.n+" · Module "+(i+1)+" of "+d.s.length+" · Page "+p+" of 4"));
+
+  var dLbl=el("label","detail-done");
+  var dCb=el("input");
+  dCb.type="checkbox";
+  dCb.checked=isDone(k,i);
+  dCb.onchange=function(){toggleDone(k,i,dCb.checked)};
+  dLbl.appendChild(dCb);
+  dLbl.appendChild(document.createTextNode("Mark this module as completed"));
+  h.appendChild(dLbl);
+  panel.appendChild(h);
+
+  var PAGE_META=[
+    {num:1,tag:"Page 1 of 4",title:"Overview & Use Cases"},
+    {num:2,tag:"Page 2 of 4",title:"Architecture & Deep Dive"},
+    {num:3,tag:"Page 3 of 4",title:"Hands-On Lab & Commands"},
+    {num:4,tag:"Page 4 of 4",title:"Pitfalls & Interview Q&A"}
+  ];
+
+  var pTabs=el("div","page-tabs");
+  PAGE_META.forEach(function(pm){
+    var b=el("button","page-tab"+(pm.num===p?" active":""));
+    b.appendChild(el("span","",pm.tag));
+    b.appendChild(document.createTextNode(pm.title));
+    b.onclick=function(){location.hash=k+"-"+i+"-p"+pm.num};
+    pTabs.appendChild(b);
+  });
+  panel.appendChild(pTabs);
+
+  var sheet=el("div","page-sheet");
+
+  if(p===1){
+    sheet.appendChild(sec("What it is",el("p","",s[1])));
+    sheet.appendChild(sec("When to use it",el("p","",s[2])));
+    sheet.appendChild(sec("Real-world scenario",el("p","",x[1])));
+    var ul=el("ul");
+    s[3].forEach(function(t){
+      var li=el("li"),parts=t.split(": "),b=el("strong","",parts[0]);
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(": "+parts.slice(1).join(": ")));
+      ul.appendChild(li);
+    });
+    sheet.appendChild(sec("Key terms to know",ul));
+  }else if(p===2){
+    sheet.appendChild(sec("How it works under the hood",el("p","",x[0])));
+    var dd=el("div");
+    dp.deep.forEach(function(t){dd.appendChild(el("p","",t))});
+    sheet.appendChild(sec("Architecture & mental model",dd));
+  }else if(p===3){
+    sheet.appendChild(sec("Essential commands",el("code","",s[4])));
+    var ol=el("ol");
+    dp.steps.forEach(function(t){ol.appendChild(el("li","",t))});
+    sheet.appendChild(sec("Step-by-step hands-on lab",ol));
+    sheet.appendChild(sec("Try this first (quick win)",el("p","",s[5])));
+  }else if(p===4){
+    var mu=el("ul");
+    x[2].forEach(function(t){mu.appendChild(el("li","",t))});
+    sheet.appendChild(sec("Common mistakes to avoid",mu));
+    var qu=el("ul");
+    dp.qa.forEach(function(t){
+      var li=el("li"),qIdx=t.indexOf("? ");
+      if(qIdx!==-1){
+        var b=el("strong","",t.slice(0,qIdx+1));
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(" "+t.slice(qIdx+2)));
+      }else{
+        li.textContent=t;
+      }
+      qu.appendChild(li);
+    });
+    sheet.appendChild(sec("Interview & exam Q&A",qu));
+  }
+
+  panel.appendChild(sheet);
+
+  var pNav=el("div","page-nav");
+  var prevP=el("button","pbtn","← Previous Page");
+  prevP.disabled=(p===1);
+  prevP.onclick=function(){location.hash=k+"-"+i+"-p"+(p-1)};
+
+  var pageStatus=el("span","","Reading Page "+p+" of 4");
+  pageStatus.style.cssText="color:var(--mu);font-size:.9rem;font-weight:600";
+
+  var nextP=el("button","pbtn primary",p<4?"Next Page ("+(p+1)+"/4) →":"All 4 Pages Read ✓");
+  nextP.disabled=(p===4);
+  nextP.onclick=function(){location.hash=k+"-"+i+"-p"+(p+1)};
+
+  pNav.appendChild(prevP);
+  pNav.appendChild(pageStatus);
+  pNav.appendChild(nextP);
+  panel.appendChild(pNav);
+
   var pn=el("div","pn");
-  pn.appendChild(i>0?link("","Previous: "+d.s[i-1][0],"#"+k+"-"+(i-1)):el("span"));
-  if(i<d.s.length-1)pn.appendChild(link("","Next: "+d.s[i+1][0],"#"+k+"-"+(i+1)));
+  pn.appendChild(i>0?link("","← Previous Module: "+d.s[i-1][0],"#"+k+"-"+(i-1)+"-p1"):el("span"));
+  if(i<d.s.length-1)pn.appendChild(link("","Next Module: "+d.s[i+1][0]+" →","#"+k+"-"+(i+1)+"-p1"));
   panel.appendChild(pn);
 }
+
 function route(){
-  var h=location.hash.slice(1).split("-"),k=D[h[0]]?h[0]:"base",i=h.length>1?+h[1]:-1;
+  if(location.hash==="#quiz"){showQuiz();return}
+  if(location.hash==="#info"){showInfo();return}
+  if(location.hash.indexOf("#exam-")===0){showExam(location.hash.slice(6));return}
+  var raw=location.hash.slice(1);
+  var parts=raw.split("-");
+  var k=D[parts[0]]?parts[0]:"base";
+  var i=parts.length>1?parseInt(parts[1],10):-1;
+  var p=1;
+  if(parts.length>2&&parts[2].indexOf("p")===0){
+    p=parseInt(parts[2].slice(1),10)||1;
+  }
   document.body.dataset.c=k;panel.innerHTML="";panel.style.removeProperty("--s");
   Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.k===k)});
-  if(i>=0&&D[k].s[i])detail(k,i);else overview(k);
+  if(!isNaN(i)&&i>=0&&D[k].s[i])detail(k,i,p);else overview(k);
   window.scrollTo(0,0);
 }
 Object.keys(D).forEach(function(k){
   var b=el("button","",D[k].n);b.dataset.k=k;b.onclick=function(){location.hash=k};tabs.appendChild(b);
 });
+var qb=el("button","quiz-btn","Quiz");qb.onclick=function(){location.hash="quiz"};tabs.appendChild(qb);
+Object.keys(EXAMS).forEach(function(k){var eb=el("button","quiz-btn",EXAMS[k].short);eb.dataset.x=k;eb.onclick=function(){location.hash="exam-"+k};tabs.appendChild(eb)});
+var ib=el("button","quiz-btn","Exam info");ib.onclick=function(){location.hash="info"};tabs.appendChild(ib);
 window.addEventListener("hashchange",route);
 route();
 </script>
