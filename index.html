@@ -3,78 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud & DevOps Roadmap: AWS, Azure, GCP</title>
+<title>MJ Cloud & DevOps Roadmap: RHEL, AWS, Azure, GCP</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#0c0d10;--line:#22242a;--tx:#ececf0;--mu:#9a9eab;--a:#7cf0c8;--ok:#22c55e}
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#141518;--line:#2a2c32;--tx:#f0f1f4;--mu:#a0a4b0;--a:#ee0000;--ok:#22c55e}
 body[data-c=aws]{--a:#ff9900}
 body[data-c=azure]{--a:#0078d4}
 body[data-c=gcp]{--a:#4285f4}
+body[data-c=cert]{--a:#0078d4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 Sora,system-ui,sans-serif}
-body::before{content:"";display:block;height:6px;background:var(--a)}
-body[data-c=gcp]::before{background:linear-gradient(90deg,#4285f4 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75%)}
-body[data-c=aws]::before{background:linear-gradient(90deg,#ff9900 70%,#232f3e 70%)}
-main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
-.sub{color:var(--mu);max-width:56ch;margin:0 0 32px}
-nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px;position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:4px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:600 .95rem Sora,sans-serif;padding:12px 15px;cursor:pointer;transition:color .15s ease,border-color .15s ease}
-nav button:hover{color:var(--tx)}
-nav button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--a)}
+.sub{color:var(--mu);max-width:60ch;margin:0 0 28px}
+
+/* Red Hat Inspired Enterprise Navbar */
+.rh-nav{position:sticky;top:0;z-index:50;background:#151515;border-bottom:1px solid #2e2e2e}
+.rh-utility{background:#0b0b0b;border-bottom:1px solid #222;font-size:.76rem;color:#b8bbbe}
+.rh-utility-inner,.rh-main-inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rh-utility-inner{height:32px}
+.rh-utility-links{display:flex;align-items:center;gap:16px}
+.rh-utility a{color:#b8bbbe;text-decoration:none;font:500 .76rem Sora,sans-serif}
+.rh-utility a:hover{color:#fff;text-decoration:underline}
+.rh-main-inner{min-height:64px;flex-wrap:wrap}
+.rh-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.rh-logo-mark{width:32px;height:32px;border-radius:6px;background:#ee0000;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem;box-shadow:0 4px 14px rgba(238,0,0,.35)}
+.rh-primary{display:flex;align-items:stretch;gap:2px;list-style:none;margin:0;padding:0}
+.rh-item{position:relative;display:flex;align-items:center}
+.rh-link{display:inline-flex;align-items:center;gap:6px;height:64px;padding:0 13px;background:transparent;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent;color:#e0e0e0;font:600 .88rem Sora,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.rh-link:hover{background:#212121;color:#fff}
+.rh-link[aria-selected=true],.rh-item.open>.rh-link{color:#fff;background:#1f1f1f;border-top-color:#ee0000}
+.rh-count{font:600 .68rem "JetBrains Mono",ui-monospace,monospace;background:#242424;color:#b8bbbe;padding:2px 6px;border-radius:4px}
+.rh-link[aria-selected=true] .rh-count{background:rgba(238,0,0,.22);color:#ff8585}
+.rh-chevron{font-size:.68rem;transition:transform .15s ease}
+.rh-item.open .rh-chevron{transform:rotate(180deg)}
+
+/* Mega Menu */
+.rh-mega{position:absolute;top:64px;right:0;width:540px;max-width:calc(100vw - 40px);background:#1f1f1f;border:1px solid #333;border-top:3px solid #ee0000;box-shadow:0 24px 48px rgba(0,0,0,.85);padding:18px;display:none;z-index:60}
+.rh-item.open .rh-mega{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rh-mega-card{display:block;text-align:left;background:#151515;border:1px solid #2c2c2c;border-left:3px solid transparent;padding:11px 13px;text-decoration:none;color:#fff;transition:border-color .15s ease,background .15s ease}
+.rh-mega-card:hover{background:#252525;border-left-color:#ee0000}
+.rh-mega-title{display:flex;align-items:center;justify-content:space-between;font:700 .86rem Sora,sans-serif;margin-bottom:3px}
+.rh-mega-desc{font-size:.76rem;color:#a3a6aa;line-height:1.4}
+.rh-pill{font:600 .66rem "JetBrains Mono",monospace;background:rgba(238,0,0,.18);color:#ff7b7b;padding:2px 6px;border-radius:4px}
+
+.rh-tools{display:flex;align-items:center;gap:10px}
+.rh-search-btn{display:inline-flex;align-items:center;gap:8px;background:#212121;border:1px solid #383838;color:#d2d2d2;padding:7px 12px;border-radius:4px;font:500 .84rem Sora,sans-serif;cursor:pointer}
+.rh-search-btn:hover{border-color:#ee0000;color:#fff}
+.kbd{font:600 .68rem "JetBrains Mono",monospace;background:#151515;color:#fff;padding:1px 6px;border-radius:4px;border:1px solid #383838}
+.rh-progress-tag{font:700 .74rem "JetBrains Mono",monospace;background:#ee0000;color:#fff;padding:6px 10px;border-radius:4px}
+.rh-burger{display:none;background:#212121;border:1px solid #383838;color:#fff;padding:7px 11px;border-radius:4px;font-size:1rem;cursor:pointer}
+
+@media(max-width:940px){
+  .rh-utility{display:none}
+  .rh-burger{display:inline-flex}
+  .rh-primary{display:none;width:100%;flex-direction:column;border-top:1px solid #2e2e2e;padding:8px 0 14px}
+  .rh-nav.mobile-open .rh-primary{display:flex}
+  .rh-link{width:100%;height:44px;justify-content:space-between}
+  .rh-mega{position:static;width:100%;grid-template-columns:1fr;box-shadow:none}
+}
+
 h2{font-size:1.5rem;margin:0 0 6px}
 .lead{color:var(--mu);margin:0 0 24px}
-.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 24px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 24px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .search-wrap{display:flex;flex:1 1 320px;gap:8px;align-items:center}
-.search-input{width:100%;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 .95rem Sora,sans-serif}
-.clear-btn{background:#15171c;color:var(--mu);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer}
+.search-input{width:100%;background:#1c1e24;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:400 .95rem Sora,sans-serif}
+.clear-btn{background:#1c1e24;color:var(--mu);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer}
 .clear-btn:hover{color:var(--tx);border-color:var(--a)}
-.progress-pill{font:600 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);padding:7px 12px;border-radius:999px}
-.global-hits{margin:0 0 24px;padding:14px 16px;background:#0d1017;border:1px solid var(--line);border-radius:12px}
+.progress-pill{font:600 .85rem "JetBrains Mono",ui-monospace,monospace;color:var(--tx);background:color-mix(in srgb,var(--a) 16%,transparent);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);padding:7px 12px;border-radius:6px}
+.global-hits{margin:0 0 24px;padding:14px 16px;background:#121318;border:1px solid var(--line);border-radius:10px}
 .global-hits h3{margin:0 0 10px;font-size:.95rem;color:var(--a)}
 .hit-list{display:flex;flex-wrap:wrap;gap:8px}
-.hit-chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#15171c;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.86rem}
+.hit-chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#1b1d24;border:1px solid var(--line);border-radius:6px;padding:6px 11px;font-size:.86rem}
 .hit-chip:hover{border-color:var(--a)}
 .hit-tag{font:600 .72rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);text-transform:uppercase}
 .flow{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:14px 34px}
-.flow li{position:relative;border:2px solid var(--s,var(--a));border-radius:10px;background:var(--card);transition:transform .2s ease}
+.flow li{position:relative;border:2px solid var(--s,var(--a));border-radius:8px;background:var(--card);transition:transform .2s ease}
 .flow li:hover{transform:translateY(-2px)}
 .flow li a{display:block;padding:10px 16px;font-weight:600;text-decoration:none}
 .flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:50%;transform:translateY(-52%);color:var(--mu)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--s,var(--a));border-radius:8px;padding:18px 20px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.card:hover{transform:translateY(-4px);border-color:var(--s,var(--a));box-shadow:0 12px 30px -12px var(--s,var(--a))}
-.card.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 5%,var(--card))}
+.card:hover{transform:translateY(-4px);border-color:var(--s,var(--a));box-shadow:0 12px 30px -12px rgba(0,0,0,.8)}
+.card.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--card))}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .card h3{margin:0;font-size:1.05rem;letter-spacing:-.01em}
 .card p{margin:0;color:var(--mu);font-size:.94rem}
 .card-meta{margin-top:10px;font:600 .75rem "JetBrains Mono",ui-monospace,monospace;color:var(--s,var(--a))}
-.done-label{display:inline-flex;align-items:center;gap:6px;font:600 .78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);background:#15171c;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;flex-shrink:0;user-select:none}
+.done-label{display:inline-flex;align-items:center;gap:6px;font:600 .78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mu);background:#1c1e24;border:1px solid var(--line);border-radius:5px;padding:4px 8px;cursor:pointer;flex-shrink:0;user-select:none}
 .done-label input{accent-color:var(--ok);cursor:pointer;margin:0}
 .done-label.checked{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
-.hero{position:relative;padding:44px 28px 36px;margin:0 0 28px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(900px 340px at 15% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),radial-gradient(700px 300px at 100% 120%,color-mix(in srgb,var(--a) 14%,transparent),transparent 70%),#06070a;box-shadow:0 30px 80px -40px color-mix(in srgb,var(--a) 55%,transparent)}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%);pointer-events:none}
+
+.hero{position:relative;padding:40px 28px 34px;margin:0 0 28px;border:1px solid var(--line);border-top:4px solid #ee0000;border-radius:14px;overflow:hidden;background:radial-gradient(900px 340px at 15% -10%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),#111216}
 .hero>*{position:relative;z-index:1}
-.hero .sub{font-size:1.08rem;color:#b9bdc9;max-width:60ch}
-.hero h1{text-shadow:0 0 40px color-mix(in srgb,var(--a) 35%,transparent)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .72rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:999px;padding:8px 14px;margin-bottom:20px;box-shadow:0 0 24px -6px var(--a)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
-h1.grad{font-size:clamp(2.8rem,8vw,5.2rem);background:linear-gradient(100deg,#ffffff 10%,var(--a) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
-h1.grad a{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
-.sticker{position:absolute;z-index:2;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#fff;color:#111;box-shadow:0 12px 26px -10px rgba(0,0,0,.7);transform:rotate(-8deg);animation:bob 4s ease-in-out infinite}
+.hero .sub{font-size:1.04rem;color:#c2c5d0;max-width:62ch;margin-bottom:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .72rem/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff8585;background:rgba(238,0,0,.14);border:1px solid rgba(238,0,0,.45);border-radius:4px;padding:7px 12px;margin-bottom:16px}
+h1.grad{font-size:clamp(2.4rem,6.5vw,4.4rem);color:#ffffff;margin-bottom:12px}
+.sticker{position:absolute;z-index:2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#1e2028;border:1px solid #343744;color:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.7);animation:bob 4s ease-in-out infinite}
 .sticker.s1{top:22px;right:28px}
-.sticker.s2{bottom:30px;right:120px;transform:rotate(10deg);background:var(--a);animation-delay:-1.5s}
-.sticker.s3{top:124px;right:52px;width:46px;height:46px;font-size:22px;transform:rotate(6deg);animation-delay:-2.5s}
-.sticker.s4{top:28px;right:150px;width:44px;height:44px;font-size:20px;background:#ffd23f;transform:rotate(-14deg);animation-delay:-.8s}
-@keyframes bob{50%{transform:translateY(-7px) rotate(0)}}
+.sticker.s2{bottom:24px;right:110px;animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sticker{animation:none}}
-@media(max-width:560px){.sticker.s2,.sticker.s3,.sticker.s4{display:none}.sticker.s1{top:14px;right:14px;width:48px;height:48px;font-size:22px}}
-.quiz-btn{cursor:pointer}
+@media(max-width:560px){.sticker.s2{display:none}}
+
 .info table{width:100%;border-collapse:collapse;margin:10px 0 4px}
 .info th,.info td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.92rem}
-.info th{background:#15171c;color:var(--tx)}
+.info th{background:#1b1d24;color:var(--tx)}
 .info td{color:var(--mu)}
 .info ul{margin:8px 0 0;padding-left:20px}
 .info li{margin-bottom:6px;color:var(--mu)}
@@ -82,45 +118,122 @@ h1.grad a{background:inherit;-webkit-background-clip:text;background-clip:text;c
 .hd{border-left:6px solid var(--s,var(--a));padding-left:16px;margin-bottom:22px}
 .hd h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0}
 .hd p{margin:4px 0 0;color:var(--mu)}
-.detail-done{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;background:#15171c;border:1px solid var(--line);border-radius:8px;font:600 .9rem Sora,sans-serif;cursor:pointer}
+.detail-done{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;background:#1c1e24;border:1px solid var(--line);border-radius:6px;font:600 .9rem Sora,sans-serif;cursor:pointer}
 .detail-done input{accent-color:var(--ok);width:16px;height:16px;cursor:pointer;margin:0}
-.page-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 28px}
-.page-tab{text-align:left;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.page-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 24px}
+.page-tab{text-align:left;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:600 .88rem Sora,sans-serif;cursor:pointer;transition:border-color .15s ease,color .15s ease}
 .page-tab span{display:block;font:600 .72rem "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;color:var(--s,var(--a));margin-bottom:3px}
-.page-tab.active{color:var(--tx);border-color:var(--s,var(--a));background:color-mix(in srgb,var(--s,var(--a)) 12%,var(--card))}
-.page-sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin-bottom:24px}
+.page-tab.active{color:var(--tx);border-color:var(--s,var(--a));background:color-mix(in srgb,var(--s,var(--a)) 14%,var(--card))}
+.page-sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;margin-bottom:24px}
 .sec{max-width:780px;margin:0 0 26px}
 .sec:last-child{margin-bottom:0}
 .sec h3{margin:0 0 8px;font-size:1.1rem;color:var(--s,var(--a))}
 .sec p{margin:0 0 10px}
 .sec ul,.sec ol{margin:0;padding-left:20px}
 .sec li{margin-bottom:8px}
-code{display:block;font:400 .85rem/1.7 "JetBrains Mono",ui-monospace,monospace;background:#15171c;border:1px solid var(--line);border-radius:8px;padding:14px 16px;white-space:pre-wrap;overflow-x:auto}
+code{display:block;font:400 .85rem/1.7 "JetBrains Mono",ui-monospace,monospace;background:#1c1e24;border:1px solid var(--line);border-radius:6px;padding:14px 16px;white-space:pre-wrap;overflow-x:auto}
 .page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.pbtn{background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font:600 .9rem Sora,sans-serif;cursor:pointer}
+.pbtn{background:#1c1e24;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px 16px;font:600 .9rem Sora,sans-serif;cursor:pointer}
 .pbtn:hover:not(:disabled){border-color:var(--s,var(--a))}
 .pbtn:disabled{opacity:.4;cursor:not-allowed}
-.pbtn.primary{background:var(--s,var(--a));color:#000;border-color:var(--s,var(--a))}
+.pbtn.primary{background:var(--s,var(--a));color:#fff;border-color:var(--s,var(--a))}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
 footer{margin-top:56px;color:var(--mu);font-size:.9rem}
 @media(max-width:560px){.flow{flex-direction:column}.flow li:not(:last-child)::after{content:"\2193";right:auto;left:20px;top:auto;bottom:-24px;transform:none}}
 </style>
 </head>
 <body data-c="base">
-<main>
-<header class="hero">
-<span class="sticker s1" aria-hidden="true">☁️</span>
-<span class="sticker s2" aria-hidden="true">🚀</span>
-<span class="sticker s3" aria-hidden="true">🐳</span>
-<span class="sticker s4" aria-hidden="true">🐧</span>
-<span class="eyebrow">4-Page Deep Guides · DevOps · AWS · Azure · GCP</span>
-<h1 class="grad"><a href="#base" style="color:inherit;text-decoration:none">Cloud Roadmap</a></h1>
-<p class="sub">Every topic includes a complete 4-page study guide—Overview, Architecture Deep Dive, Hands-On Lab, and Interview & Pitfalls—plus a global search bar, updated 2026 AZ-900 & AZ-104 paths, and local progress tracking. Notes by MJ.</p>
+
+<header class="rh-nav" id="rhNav">
+  <div class="rh-utility">
+    <div class="rh-utility-inner">
+      <span>RHEL 9 · Linux Thinker · Cloud &amp; DevOps Lab</span>
+      <div class="rh-utility-links">
+        <a href="#info">2026 Exam Info</a>
+        <a href="#quiz">20Q Readiness Quiz</a>
+        <a href="https://github.com/M-Jangid/mj-cloud-roadmap" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rh-main-inner">
+    <a class="rh-brand" href="#base">
+      <span class="rh-logo-mark">MJ</span>
+      <span>Cloud &amp; DevOps</span>
+    </a>
+
+    <ul class="rh-primary" id="rhPrimary">
+      <li class="rh-item"><a class="rh-link" data-nav="base" href="#base">Foundations <span class="rh-count" id="cnt-base">0/6</span></a></li>
+      <li class="rh-item"><a class="rh-link" data-nav="aws" href="#aws">AWS <span class="rh-count" id="cnt-aws">0/8</span></a></li>
+      <li class="rh-item"><a class="rh-link" data-nav="azure" href="#azure">Azure <span class="rh-count" id="cnt-azure">0/8</span></a></li>
+      <li class="rh-item"><a class="rh-link" data-nav="gcp" href="#gcp">GCP <span class="rh-count" id="cnt-gcp">0/8</span></a></li>
+      <li class="rh-item"><a class="rh-link" data-nav="cert" href="#cert">Certifications <span class="rh-count" id="cnt-cert">0/9</span></a></li>
+
+      <li class="rh-item" id="rhExamMenu">
+        <button type="button" class="rh-link" id="rhExamBtn" aria-expanded="false">
+          <span>Practice Exams</span>
+          <span class="rh-chevron">▼</span>
+        </button>
+        <div class="rh-mega" role="menu">
+          <a class="rh-mega-card" href="#exam-az900">
+            <div class="rh-mega-title"><span>AZ-900 Fundamentals</span><span class="rh-pill">2026</span></div>
+            <div class="rh-mega-desc">Cloud concepts, Azure services, and governance practice questions.</div>
+          </a>
+          <a class="rh-mega-card" href="#exam-aws">
+            <div class="rh-mega-title"><span>AWS Cloud Practitioner</span><span class="rh-pill">CLF-C02</span></div>
+            <div class="rh-mega-desc">IAM, EC2, S3, VPC, and shared responsibility scenarios.</div>
+          </a>
+          <a class="rh-mega-card" href="#exam-gcp">
+            <div class="rh-mega-title"><span>GCP Digital Leader</span><span class="rh-pill">GCP DL</span></div>
+            <div class="rh-mega-desc">Cloud Run, BigQuery, Cloud Storage, and IAM fundamentals.</div>
+          </a>
+          <a class="rh-mega-card" href="#exam-linux">
+            <div class="rh-mega-title"><span>Linux &amp; RHEL Essentials</span><span class="rh-pill">Core</span></div>
+            <div class="rh-mega-desc">Permissions, systemd/service, logs, and process diagnostics.</div>
+          </a>
+          <a class="rh-mega-card" href="#exam-docker">
+            <div class="rh-mega-title"><span>Docker &amp; Compose</span><span class="rh-pill">Lab</span></div>
+            <div class="rh-mega-desc">Dockerfiles, volumes, port mapping, and multi-container apps.</div>
+          </a>
+          <a class="rh-mega-card" href="#exam-tfk8s">
+            <div class="rh-mega-title"><span>Terraform &amp; Kubernetes</span><span class="rh-pill">IaC</span></div>
+            <div class="rh-mega-desc">HCL state lifecycle, Pods, Deployments, and CI/CD pipelines.</div>
+          </a>
+          <a class="rh-mega-card" href="#quiz">
+            <div class="rh-mega-title"><span>Full DevOps Mock Quiz</span><span class="rh-pill">20 Qs</span></div>
+            <div class="rh-mega-desc">Combined multi-cloud and DevOps assessment with instant scoring.</div>
+          </a>
+          <a class="rh-mega-card" href="#info">
+            <div class="rh-mega-title"><span>2026 Exam &amp; Career Info</span><span class="rh-pill">Guide</span></div>
+            <div class="rh-mega-desc">AZ-900, AZ-104 8-week plan, and interview checklist.</div>
+          </a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="rh-tools">
+      <button type="button" class="rh-search-btn" id="navSearchBtn" title="Press / to search">
+        <span>🔍 Search</span>
+        <span class="kbd">/</span>
+      </button>
+      <span class="rh-progress-tag" id="totalProgressTag">0% Done</span>
+      <button type="button" class="rh-burger" id="rhBurger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
 </header>
-<nav id="tabs"></nav>
+
+<main>
+<section class="hero">
+<span class="sticker s1" aria-hidden="true">🎩</span>
+<span class="sticker s2" aria-hidden="true">🐳</span>
+<span class="eyebrow">4-Page Deep Guides · RHEL · DevOps · AWS · Azure · GCP</span>
+<h1 class="grad"><a href="#base" style="color:inherit;text-decoration:none">Cloud &amp; DevOps Roadmap</a></h1>
+<p class="sub">Complete 4-page study guides across Linux, Networking, Git, Docker, Terraform, Kubernetes, AWS, Azure, GCP, and 2026 AZ-900 / AZ-104 certification tracks—with global search and local progress tracking. Notes by MJ.</p>
+</section>
 <section id="panel"></section>
 <footer>Built and maintained by MJ · 4 pages per topic · Progress saved locally in your browser.</footer>
 </main>
+
 <script>
 var GC=["#4285f4","#ea4335","#fbbc05","#34a853"];
 var STORAGE_KEY="mj_roadmap_done_v1";
@@ -139,11 +252,12 @@ function toggleDone(k,i,val){
   var key=moduleKey(k,i);
   if(val)DONE[key]=true;else delete DONE[key];
   saveDone(DONE);
+  refreshNavStats();
 }
 
 var D={
 base:{n:"Foundations",l:"Core DevOps skills used across every cloud platform. Master these first.",s:[
-["Linux","The operating system that runs most servers. You control it by typing commands in a terminal.","Every time you work on a server, a container or a cloud VM.",["Terminal: the text window where you type commands","Root: the all-powerful admin user","Package: software installed with apt or dnf","Permission: who may read, write or run a file"],"ls -la\ncd /var/log\nmkdir demo\nsudo apt update\nchmod +x script.sh","Make a folder, create a file in it with echo, then read it with cat."],
+["Linux","The operating system that runs most servers. You control it by typing commands in a terminal.","Every time you work on a server, a container or a cloud VM.",["Terminal: the text window where you type commands","Root: the all-powerful admin user","Package: software installed with apt or dnf","Permission: who may read, write or run a file"],"ls -la\ncd /var/log\nmkdir demo\nsudo dnf update\nchmod +x script.sh","Make a folder, create a file in it with echo, then read it with cat."],
 ["Networking","How machines find and talk to each other, using IP addresses, ports, DNS and firewalls.","Whenever a site will not load or two services must connect.",["IP: the address of a machine","Port: a numbered door on a machine, like 80 for web","DNS: turns names into IP addresses","Firewall: rules for which traffic may pass"],"ping google.com\ncurl -I localhost:8080\nip a\nss -tulpn","Run curl -I against your Nginx container and read the status line."],
 ["Git & GitHub","Saves the history of your files so any change can be undone. GitHub hosts Git projects online.","On every project, from day one.",["Repository: a folder tracked by Git","Commit: a saved snapshot","Branch: a separate line of work","Remote: the copy on GitHub"],"git init\ngit add .\ngit commit -m 'message'\ngit branch -m main\ngit push -u origin main","Create a GitHub repository, add it as origin, and push your Docker site."],
 ["Docker & Compose","Packs an app and everything it needs into a container that runs the same everywhere.","To run apps without installing them by hand, and to ship the same setup to any machine.",["Image: the template","Container: a running copy of an image","Volume: storage that survives the container","Compose: runs many containers from one file"],"docker run -d -p 8080:80 nginx\ndocker ps\ndocker logs myweb\ndocker compose up -d\ndocker compose down","Edit index.html and refresh localhost:8080 to see your volume at work."],
@@ -418,8 +532,7 @@ var QUIZ=[
 
 function showQuiz(){
   document.body.dataset.c="base";panel.innerHTML="";panel.style.removeProperty("--s");
-  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected","false")});
-  Array.prototype.forEach.call(tabs.children,function(b){if(b.textContent==="Quiz")b.setAttribute("aria-selected","true")});
+  setActiveNav("quiz");
   panel.appendChild(el("h2","","Cloud & DevOps Quiz"));
   panel.appendChild(el("p","lead","20 questions across Linux, Git, Docker, Terraform, Kubernetes, CI/CD, AWS, Azure, and GCP. Pick an answer, then check your score."));
   var st={},list=el("div","");
@@ -429,10 +542,10 @@ function showQuiz(){
     var row=el("div","");row.style.cssText="display:grid;gap:8px;margin-top:10px";
     item.o.forEach(function(t,oi){
       var b=el("button","",t);
-      b.style.cssText="text-align:left;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
+      b.style.cssText="text-align:left;background:#1c1e24;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
       b.onclick=function(){st[qi]=oi;Array.prototype.forEach.call(row.children,function(x,xi){
         x.style.borderColor=xi===oi?"var(--a)":"var(--line)";
-        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#15171c";
+        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#1c1e24";
       })};
       row.appendChild(b);
     });
@@ -441,7 +554,7 @@ function showQuiz(){
   panel.appendChild(list);
   var res=el("p","lead","");res.style.marginTop="14px";
   var go=el("button","","Check my score");
-  go.style.cssText="margin-top:20px;background:var(--a);color:#000;border:0;border-radius:999px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
+  go.style.cssText="margin-top:20px;background:#ee0000;color:#fff;border:0;border-radius:6px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
   go.onclick=function(){var s=0;QUIZ.forEach(function(item,qi){var card=list.children[qi];var row=card.children[1];
     Array.prototype.forEach.call(row.children,function(x,oi){x.disabled=true;x.style.cursor="default";
       if(oi===item.a){x.style.background="rgba(34,197,94,.22)";x.style.borderColor="#22c55e"}
@@ -521,7 +634,7 @@ function showExam(key){
   var X=EXAMS[key];if(!X){location.hash="quiz";return}
   document.body.dataset.c=key==="az900"?"azure":key==="aws"?"aws":key==="gcp"?"gcp":"base";
   panel.innerHTML="";panel.style.removeProperty("--s");
-  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",String(b.dataset.x===key))});
+  setActiveNav("exam-"+key);
   panel.appendChild(el("h2","",X.n));
   panel.appendChild(el("p","lead",X.l));
   var st={},list=el("div","");
@@ -531,10 +644,10 @@ function showExam(key){
     var row=el("div","");row.style.cssText="display:grid;gap:8px;margin-top:10px";
     item.o.forEach(function(t,oi){
       var b=el("button","",t);
-      b.style.cssText="text-align:left;background:#15171c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
+      b.style.cssText="text-align:left;background:#1c1e24;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:500 .95rem Sora,sans-serif;cursor:pointer";
       b.onclick=function(){st[qi]=oi;Array.prototype.forEach.call(row.children,function(x,xi){
         x.style.borderColor=xi===oi?"var(--a)":"var(--line)";
-        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#15171c";
+        x.style.background=xi===oi?"color-mix(in srgb,var(--a) 18%,transparent)":"#1c1e24";
       })};
       row.appendChild(b);
     });
@@ -543,7 +656,7 @@ function showExam(key){
   panel.appendChild(list);
   var res=el("p","lead","");res.style.marginTop="14px";
   var go=el("button","","Check my score");
-  go.style.cssText="margin-top:20px;background:var(--a);color:#000;border:0;border-radius:999px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
+  go.style.cssText="margin-top:20px;background:var(--a);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:700 1rem Sora,sans-serif;cursor:pointer";
   go.onclick=function(){var s=0;X.q.forEach(function(item,qi){var card=list.children[qi];var row=card.children[1];
     Array.prototype.forEach.call(row.children,function(x,oi){x.disabled=true;x.style.cursor="default";
       if(oi===item.a){x.style.background="rgba(34,197,94,.22)";x.style.borderColor="#22c55e"}
@@ -566,7 +679,7 @@ var EXAMINFO=[
 
 function showInfo(){
   document.body.dataset.c="base";panel.innerHTML="";panel.style.removeProperty("--s");
-  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",String(b.textContent==="Exam info"))});
+  setActiveNav("info");
   panel.appendChild(el("h2","","Exam & Career Info: 2026 AZ-900, AZ-104, AWS, GCP & DevOps"));
   panel.appendChild(el("p","lead","Updated 2026 exam facts, skills measured, 8-week AZ-104 study plan, and interview readiness checks. Verify current exam prices and outlines on vendor sites before booking."));
   EXAMINFO.forEach(function(s){
@@ -581,11 +694,40 @@ function showInfo(){
   window.scrollTo(0,0);
 }
 
-var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+var rhNav=document.getElementById("rhNav"),rhPrimary=document.getElementById("rhPrimary"),panel=document.getElementById("panel");
+var examMenu=document.getElementById("rhExamMenu"),examBtn=document.getElementById("rhExamBtn"),burger=document.getElementById("rhBurger");
+
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function sc(k,i){return k==="gcp"?GC[i%4]:"var(--a)"}
 function sec(title,node){var s=el("div","sec");s.appendChild(el("h3","",title));s.appendChild(node);return s}
 function link(c,text,href){var a=el("a",c,text);a.href=href;return a}
+
+function refreshNavStats(){
+  var total=0,doneTotal=0;
+  Object.keys(D).forEach(function(k){
+    var len=D[k].s.length,c=0;
+    for(var i=0;i<len;i++){if(isDone(k,i))c++}
+    total+=len;doneTotal+=c;
+    var badge=document.getElementById("cnt-"+k);
+    if(badge)badge.textContent=c+"/"+len;
+  });
+  var tag=document.getElementById("totalProgressTag");
+  if(tag){
+    var pct=total?Math.round((doneTotal/total)*100):0;
+    tag.textContent=pct+"% Done";
+  }
+}
+
+function setActiveNav(id){
+  rhNav.classList.remove("mobile-open");
+  examMenu.classList.remove("open");
+  examBtn.setAttribute("aria-expanded","false");
+  Array.prototype.forEach.call(rhPrimary.querySelectorAll("[data-nav]"),function(a){
+    a.setAttribute("aria-selected",String(a.dataset.nav===id));
+  });
+  var isExam=(id==="quiz"||id==="info"||id.indexOf("exam-")===0);
+  examBtn.setAttribute("aria-selected",String(isExam));
+}
 
 function matchesQuery(k,i,q){
   if(!q)return true;
@@ -601,7 +743,7 @@ function updateProgressBadge(badgeEl,k,list){
   badgeEl.textContent=doneCount+" / "+list.length+" completed";
 }
 
-function overview(k){
+function overview(k,focusSearch){
   var d=D[k];
   panel.appendChild(el("h2","",d.n));
   panel.appendChild(el("p","lead",d.l));
@@ -609,6 +751,7 @@ function overview(k){
   var bar=el("div","toolbar");
   var sw=el("div","search-wrap");
   var inp=el("input","search-input");
+  inp.id="roadmapSearchInput";
   inp.type="search";
   inp.placeholder="Search all topics (e.g., ACR, Container Apps, AZ-104, volume, IAM, subnet, pod)...";
   inp.value=searchQuery;
@@ -717,6 +860,10 @@ function overview(k){
   panel.appendChild(globalBox);
   panel.appendChild(g);
   renderGrid();
+
+  if(focusSearch){
+    setTimeout(function(){inp.focus();inp.scrollIntoView({behavior:"smooth",block:"center"})},40);
+  }
 }
 
 function detail(k,i,pageNum){
@@ -828,6 +975,19 @@ function detail(k,i,pageNum){
   panel.appendChild(pn);
 }
 
+var pendingFocusSearch=false;
+function triggerQuickSearch(){
+  var existing=document.getElementById("roadmapSearchInput");
+  if(existing){
+    existing.focus();
+    existing.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  pendingFocusSearch=true;
+  var cur=location.hash.slice(1).split("-")[0];
+  location.hash=D[cur]?cur:"base";
+}
+
 function route(){
   if(location.hash==="#quiz"){showQuiz();return}
   if(location.hash==="#info"){showInfo();return}
@@ -841,16 +1001,38 @@ function route(){
     p=parseInt(parts[2].slice(1),10)||1;
   }
   document.body.dataset.c=k;panel.innerHTML="";panel.style.removeProperty("--s");
-  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.k===k)});
-  if(!isNaN(i)&&i>=0&&D[k].s[i])detail(k,i,p);else overview(k);
-  window.scrollTo(0,0);
+  setActiveNav(k);
+  if(!isNaN(i)&&i>=0&&D[k].s[i])detail(k,i,p);
+  else{
+    var fs=pendingFocusSearch;pendingFocusSearch=false;
+    overview(k,fs);
+  }
+  if(!pendingFocusSearch)window.scrollTo(0,0);
 }
-Object.keys(D).forEach(function(k){
-  var b=el("button","",D[k].n);b.dataset.k=k;b.onclick=function(){location.hash=k};tabs.appendChild(b);
+
+examBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var isOpen=examMenu.classList.toggle("open");
+  examBtn.setAttribute("aria-expanded",String(isOpen));
 });
-var qb=el("button","quiz-btn","Quiz");qb.onclick=function(){location.hash="quiz"};tabs.appendChild(qb);
-Object.keys(EXAMS).forEach(function(k){var eb=el("button","quiz-btn",EXAMS[k].short);eb.dataset.x=k;eb.onclick=function(){location.hash="exam-"+k};tabs.appendChild(eb)});
-var ib=el("button","quiz-btn","Exam info");ib.onclick=function(){location.hash="info"};tabs.appendChild(ib);
+burger.addEventListener("click",function(){
+  rhNav.classList.toggle("mobile-open");
+});
+document.addEventListener("click",function(e){
+  if(!examMenu.contains(e.target)){
+    examMenu.classList.remove("open");
+    examBtn.setAttribute("aria-expanded","false");
+  }
+});
+document.getElementById("navSearchBtn").addEventListener("click",triggerQuickSearch);
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){
+    ev.preventDefault();
+    triggerQuickSearch();
+  }
+});
+
+refreshNavStats();
 window.addEventListener("hashchange",route);
 route();
 </script>
